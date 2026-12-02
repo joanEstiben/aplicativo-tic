@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<title>AmbIenTIC</title>
+<style>
+  html, body{
+    margin:0;width:200px;height:62px;overflow:hidden;
+    background:#0b1824;
+  }
+  button{
+    width:184px;height:46px;margin:8px;padding:4px 8px;
+    border:none;border-radius:12px;cursor:pointer;
+    background:#fff;
+    box-shadow:0 10px 22px rgba(0,0,0,.38), 0 0 0 2px rgba(239,68,68,.85);
+  }
+  body.en-linea button{box-shadow:0 10px 22px rgba(0,0,0,.38), 0 0 0 2px rgba(61,207,115,.85);}
+  button:hover{box-shadow:0 12px 24px rgba(0,0,0,.42), 0 0 0 2px #ef4444;}
+  body.en-linea button:hover{box-shadow:0 12px 24px rgba(0,0,0,.42), 0 0 0 2px #3dcf73;}
+  img{width:100%;height:100%;object-fit:contain;pointer-events:none;}
+</style>
+</head>
+<body>
+  <button type="button" title="Abrir o cerrar Soporte TIC" onclick="abrir()">
+    <img src="logo.png" alt="AmbIenTIC CSF"/>
+  </button>
+  <script>
+    function abrir() {
+      if (window.pywebview && window.pywebview.api) window.pywebview.api.abrir();
+    }
+    function setConexion(enLinea) {
+      document.body.classList.toggle("en-linea", !!enLinea);
+    }
+  </script>
+</body>
+</html>

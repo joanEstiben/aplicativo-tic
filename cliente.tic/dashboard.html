@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Panel de administración · Soporte TIC</title>
+<link rel="icon" href="logo.png"/>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,650;8..60,700&display=swap');
 
@@ -22,6 +23,37 @@
     --sky:#49c4e6;
     --rose:#f08a90;
     --shadow:0 18px 50px rgba(0,0,0,.28);
+    --field:#0c1a26;
+    --field-text:#ffffff;
+    --nav:#c5d7ce;
+    --hover:rgba(255,255,255,.04);
+    --ghost-bg:rgba(255,255,255,.06);
+    --ghost-text:#d7e7df;
+    --sidebar-bg:linear-gradient(180deg, rgba(12,28,40,.96), rgba(7,16,24,.98));
+    --th:#89a396;
+    --th-bg:rgba(0,0,0,.15);
+    --row-line:rgba(255,255,255,.05);
+  }
+  html[data-tema="claro"]{
+    --bg:#f3f7f4;
+    --sidebar:#ffffff;
+    --card:#ffffff;
+    --card-solid:#ffffff;
+    --line:rgba(20,70,45,.14);
+    --text:#143026;
+    --muted:#5c7568;
+    --green-dim:rgba(31,154,77,.14);
+    --shadow:0 12px 28px rgba(20,50,35,.08);
+    --field:#ffffff;
+    --field-text:#143026;
+    --nav:#24523c;
+    --hover:rgba(20,80,45,.06);
+    --ghost-bg:#e7f3ea;
+    --ghost-text:#145c38;
+    --sidebar-bg:#ffffff;
+    --th:#3d6650;
+    --th-bg:#eef6f1;
+    --row-line:#e3eee7;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{height:100%;}
@@ -39,16 +71,16 @@
   .app{height:100vh;display:flex;}
 
   .sidebar{
-    width:248px;flex:none;
-    background:linear-gradient(180deg, rgba(12,28,40,.96), rgba(7,16,24,.98));
+    width:280px;flex:none;
+    background:var(--sidebar-bg);
     border-right:1px solid var(--line);
     display:flex;flex-direction:column;
     padding:18px 14px 14px;
   }
-  .brand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px;}
+  .brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:4px 8px 18px;}
   .brand img{
-    width:52px;height:52px;object-fit:contain;
-    filter:drop-shadow(0 8px 16px rgba(61,207,115,.25));
+    width:100%;height:auto;object-fit:contain;
+    background:transparent;
   }
   .brand h1{font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.15;}
   .brand p{color:var(--muted);font-size:11px;margin-top:3px;}
@@ -62,19 +94,23 @@
     display:flex;align-items:center;gap:10px;
     width:100%;text-align:left;
     background:transparent;border:1px solid transparent;
-    color:#c5d7ce;border-radius:12px;
+    color:var(--nav);border-radius:12px;
     padding:11px 12px;font-size:13.5px;font-weight:600;
     cursor:pointer;transition:.18s ease;
   }
   .nav-btn svg{width:18px;height:18px;flex:none;opacity:.85;}
-  .nav-btn:hover{background:rgba(255,255,255,.04);color:white;}
+  a.nav-btn{text-decoration:none;}
+  [hidden]{display:none !important;}
+  .nav-btn:hover{background:var(--hover);color:var(--text);}
   .nav-btn.active{
     background:var(--green-dim);
     border-color:rgba(61,207,115,.28);
-    color:white;
+    color:var(--text);
     box-shadow:inset 3px 0 0 var(--green);
   }
   .nav-btn .lock{margin-left:auto;font-size:11px;opacity:.7;}
+  #menu-admin{display:none;flex-direction:column;gap:4px;}
+  #menu-admin.on{display:flex;}
 
   .side-user{
     margin-top:auto;
@@ -96,13 +132,16 @@
     border:none;cursor:pointer;border-radius:10px;
     padding:8px 10px;font-size:12px;font-weight:700;
   }
-  .ghost{background:rgba(255,255,255,.06);color:#d7e7df;flex:1;}
-  .ghost:hover{background:rgba(255,255,255,.1);}
+  .ghost{background:var(--ghost-bg);color:var(--ghost-text);flex:1;}
+  a.btn-glpi{flex:none;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+  .ghost:hover{filter:brightness(.97);}
   .solid{
     background:linear-gradient(180deg,#49d67c,#1f9a4d);
     color:#06210f;
     box-shadow:0 8px 18px rgba(31,154,77,.28);
+    text-decoration:none;
   }
+  a.solid{display:inline-flex;align-items:center;}
   .solid:hover{filter:brightness(1.05);}
   .solid:disabled{opacity:.55;cursor:wait;}
 
@@ -115,8 +154,8 @@
   .topbar p{color:var(--muted);font-size:12.5px;margin-top:2px;}
   .top-actions{display:flex;align-items:center;gap:8px;}
   .clock{
-    color:#cfe3d8;font-size:12px;font-weight:600;
-    background:rgba(255,255,255,.04);
+    color:var(--nav);font-size:12px;font-weight:600;
+    background:var(--hover);
     border:1px solid var(--line);
     border-radius:999px;padding:8px 12px;
   }
@@ -138,7 +177,61 @@
   }
   .kpi .tag{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;}
   .kpi .num{font-size:32px;font-weight:800;letter-spacing:-1px;margin-top:6px;line-height:1;}
-  .kpi .hint{margin-top:8px;font-size:12px;color:#b7cfc4;}
+  .perfil-kpis{grid-template-columns:repeat(3,1fr);}
+  .turno-hoy{
+    display:grid;grid-template-columns:auto minmax(0,1fr);
+    gap:8px 28px;align-items:center;
+    margin-bottom:12px;padding:18px 22px 16px;
+    border:1px solid var(--line);border-radius:22px;
+    background:
+      linear-gradient(120deg, rgba(61,207,115,.18), transparent 46%),
+      var(--card);
+    box-shadow:var(--shadow);
+  }
+  .turno-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  .turno-dia-nombre{margin-top:4px;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.1;}
+  .turno-marcas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .turno-estado,.turno-sede{
+    display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+    font-size:12px;font-weight:700;background:var(--green-dim);color:var(--green-deep);
+  }
+  .turno-sede:empty{display:none;}
+  .turno-hoy[data-estado="libre"] .turno-estado,
+  .turno-hoy[data-estado="fin"] .turno-estado{background:var(--hover);color:var(--muted);}
+  .turno-hoy[data-estado="pronto"] .turno-estado{background:rgba(242,181,68,.18);color:#9a6a10;}
+  html:not([data-tema="claro"]) .turno-hoy[data-estado="pronto"] .turno-estado{color:#f2b544;}
+  .turno-cuerpo{min-width:0;}
+  .turno-horas{display:flex;align-items:center;gap:16px;min-width:0;flex-wrap:wrap;}
+  .turno-bloque b{display:block;font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1;}
+  .turno-bloque span{display:block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .turno-flecha{color:var(--green);font-size:22px;font-weight:700;}
+  .turno-libre-titulo{font-size:28px;font-weight:800;letter-spacing:-.6px;}
+  .turno-pista{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.4;}
+  .turno-barra{
+    height:8px;margin-top:10px;border-radius:99px;overflow:hidden;
+    background:rgba(127,160,145,.22);
+  }
+  .turno-barra span{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg, var(--green), var(--sky));
+  }
+  .semana{width:100%;}
+  .semana th,.semana td{text-align:center;}
+  .semana td:first-child,.semana th:first-child{text-align:left;}
+  .semana .horas{font-weight:750;white-space:nowrap;}
+  .semana .libre{color:var(--muted);}
+  .turno-dia{display:flex;flex-direction:column;gap:4px;min-width:112px;}
+  .caja-archivo{
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    margin:16px;border:1.5px dashed var(--line);border-radius:16px;
+    padding:22px 18px;text-align:center;background:var(--hover);cursor:pointer;
+    text-transform:none;letter-spacing:0;font-size:14px;font-weight:650;color:var(--text);
+  }
+  .caja-archivo.sobre{border-color:var(--green);background:var(--green-dim);}
+  .caja-archivo strong{display:block;font-size:15px;letter-spacing:0;text-transform:none;color:var(--text);}
+  .caja-archivo span{color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;max-width:640px;}
+  .caja-archivo input{display:none;}
+  .kpi .hint{margin-top:8px;font-size:12px;color:var(--muted);}
   .kpi i{
     position:absolute;right:14px;top:14px;
     width:10px;height:10px;border-radius:50%;
@@ -174,26 +267,30 @@
   .panel-h span{color:var(--muted);font-size:12px;}
   .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
   .search{
-    background:#0c1a26;border:1px solid var(--line);color:white;
+    background:var(--field);border:1px solid var(--line);color:var(--field-text);
     border-radius:12px;padding:9px 12px;min-width:210px;outline:none;font-size:13px;
   }
   .search:focus, input:focus, select:focus, textarea:focus{border-color:rgba(61,207,115,.7);}
   .chips{display:flex;gap:6px;}
   .chip{
-    border:1px solid var(--line);background:transparent;color:#c5d7ce;
+    border:1px solid var(--line);background:transparent;color:var(--nav);
     border-radius:999px;padding:7px 11px;font-size:12px;font-weight:650;cursor:pointer;
   }
-  .chip.on{background:var(--green-dim);color:white;border-color:rgba(61,207,115,.4);}
+  .chip.on{background:var(--green-dim);color:var(--text);border-color:rgba(61,207,115,.4);}
 
   table{width:100%;border-collapse:collapse;}
   th{
     text-align:left;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;
-    color:#89a396;font-weight:700;padding:12px 14px;background:rgba(0,0,0,.15);
+    color:var(--th);font-weight:700;padding:12px 14px;background:var(--th-bg);
   }
-  td{padding:13px 14px;border-top:1px solid rgba(255,255,255,.05);vertical-align:middle;font-size:13px;}
+  td{padding:13px 14px;border-top:1px solid var(--row-line);vertical-align:middle;font-size:13px;}
   tr:hover td{background:rgba(255,255,255,.025);}
   .code{font-weight:750;letter-spacing:.2px;}
   .sub{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;font-weight:500;}
+  .fecha-pedido{color:var(--nav);font-weight:650;}
+  .fecha-solucion{color:#8eeeb4;font-weight:750;}
+  .fecha-aceptado{color:#8adcf0;font-weight:700;}
+  .fecha-vacia{color:var(--muted);}
   .empty{text-align:center;color:var(--muted);padding:36px 16px !important;}
 
   .pill{
@@ -207,30 +304,34 @@
   .st-rol{background:rgba(255,255,255,.05);color:#d5e6dc;border-color:var(--line);}
 
   select.mini, select, input, textarea{
-    background:#0c1a26;border:1px solid var(--line);color:white;
+    background:var(--field);border:1px solid var(--line);color:var(--field-text);
     border-radius:10px;padding:8px 10px;font-size:12.5px;outline:none;
   }
-  select.mini{max-width:150px;}
+  select.mini:disabled{opacity:.65;cursor:not-allowed;}
   .btn-mini{
     background:#123224;color:#b6f3cd;border:1px solid rgba(61,207,115,.35);
     border-radius:10px;padding:8px 11px;font-weight:700;font-size:12px;cursor:pointer;
   }
   .btn-mini:hover{background:#184830;}
+  .btn-mini.peligro{background:#3a1418;color:#ffc1c4;border-color:rgba(255,120,120,.4);}
+  .btn-mini.peligro:hover{background:#541c22;}
+  .marca-caso{width:16px;height:16px;accent-color:#1f9a4d;}
 
   .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;}
   .form-grid.wide{grid-template-columns:repeat(5,1fr);}
   .field{display:flex;flex-direction:column;gap:6px;}
   .field.span{grid-column:1 / -1;}
   label{font-size:11px;font-weight:700;color:#9bb5a8;letter-spacing:.4px;text-transform:uppercase;}
-  label.check{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:#d7e7df;}
+  label.check{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--ghost-text);}
   .form-actions{padding:0 16px 16px;}
   input,select,textarea{width:100%;}
   textarea{min-height:74px;resize:vertical;}
 
   .pdf-layout{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start;}
   .pdf-controls{padding:16px;display:flex;flex-direction:column;gap:12px;}
+  .pdf-controls .solid,.pdf-controls .ghost{width:100%;padding:12px;border-radius:12px;justify-content:center;box-sizing:border-box;}
   .pdf-controls p.lead{color:var(--muted);font-size:13px;line-height:1.45;}
-  .check{display:flex;align-items:center;gap:8px;font-size:13px;color:#d7e7df;}
+  .check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ghost-text);}
   .check input{width:auto;}
   .paper-stage{
     background:
@@ -250,7 +351,7 @@
     background:linear-gradient(110deg,#0e3d28,#1c7a45 55%,#123a4a);
     color:white;border-radius:8px;padding:16px 18px;margin:-8px -8px 18px;
   }
-  .pdf-band img{width:58px;height:58px;object-fit:contain;background:rgba(255,255,255,.08);border-radius:12px;padding:4px;}
+  .pdf-band img{width:210px;height:auto;object-fit:contain;background:#fff;border-radius:12px;padding:8px;}
   .pdf-kicker{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;opacity:.8;font-family:Outfit,sans-serif;}
   .pdf-band h1{
     font-family:'Source Serif 4',Georgia,serif;
@@ -261,6 +362,8 @@
   .pdf-sum div{background:#e7f3ea;border-radius:8px;padding:8px 10px;}
   .pdf-sum b{display:block;font-size:18px;font-family:Outfit,sans-serif;}
   .pdf-sum span{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#3d6650;font-family:Outfit,sans-serif;}
+  .pdf-dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px;}
+  .pdf-dos h2{margin-top:0;}
   .hoja h2{
     font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.4px;
     margin:8px 0 8px;color:#145c38;
@@ -274,6 +377,15 @@
     font-size:11px;color:#4d6b5c;font-family:Outfit,sans-serif;
   }
   .sign{min-width:180px;border-top:1px solid #8eaa9a;padding-top:6px;margin-top:28px;text-align:center;}
+  .barras-tec{display:flex;flex-direction:column;gap:7px;margin:0 0 16px;}
+  .barra-tec{
+    display:grid;grid-template-columns:148px 1fr 32px;gap:8px;align-items:center;
+    font-family:Outfit,sans-serif;font-size:11.5px;color:#1c3328;
+  }
+  .barra-tec span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .barra-tec i{display:block;height:14px;background:#e5f0e8;border-radius:99px;overflow:hidden;}
+  .barra-tec b{display:block;height:100%;background:linear-gradient(90deg,#146b3a,#3dcf73);border-radius:99px;}
+  .barra-tec strong{text-align:right;font-family:Outfit,sans-serif;}
 
   .modal{
     position:fixed;inset:0;background:rgba(4,10,16,.72);
@@ -281,18 +393,43 @@
     backdrop-filter:blur(8px);
   }
   .modal.on{display:flex;}
+  .form-datos{list-style:none;display:flex;flex-direction:column;gap:8px;margin:14px 0 6px;}
+  .form-datos li{display:flex;justify-content:space-between;gap:14px;font-size:13px;}
+  .form-datos span{color:var(--muted);flex:none;}
+  .form-datos b{text-align:right;font-weight:650;}
+  .modal-card.perfil{width:min(460px,calc(100% - 28px));}
   .modal-card{
-    width:min(420px,calc(100% - 28px));
-    background:linear-gradient(180deg,#102333,#0c1b28);
+    width:min(400px,calc(100% - 28px));
+    background:
+      radial-gradient(420px 180px at 50% 0%, rgba(61,207,115,.16), transparent 70%),
+      linear-gradient(180deg,var(--card-solid),var(--sidebar));
     border:1px solid var(--line);border-radius:22px;
-    padding:22px;box-shadow:var(--shadow);
+    padding:26px 22px 20px;box-shadow:var(--shadow);
   }
-  .modal-card img{width:64px;height:64px;display:block;margin:0 auto 8px;}
-  .modal-card h3{text-align:center;font-size:20px;}
-  .modal-card .note{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 16px;line-height:1.4;}
-  .modal-card .field{margin-bottom:10px;}
-  .modal-actions{display:flex;gap:8px;margin-top:8px;}
-  .modal-actions .ghost,.modal-actions .solid{flex:1;padding:11px;}
+  .login-logo{
+    width:280px;margin:0 auto 14px;padding:10px 14px;
+    background:#fff;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .login-logo img{width:100%;height:auto;display:block;}
+  .modal-card h3{text-align:center;font-size:22px;letter-spacing:-.4px;}
+  .modal-card .note{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 16px;line-height:1.45;}
+  .modal-card .field{margin-bottom:12px;}
+  .modal-card input{padding:12px;border-radius:12px;font-size:14px;}
+  .modal-actions{display:flex;gap:8px;margin-top:6px;}
+  .modal-actions .ghost,.modal-actions .solid{flex:1;padding:12px;border-radius:12px;font-size:13px;}
+  .login-servidor{
+    margin-top:16px;padding-top:14px;
+    border-top:1px solid var(--line);text-align:center;
+  }
+  .login-servidor strong{
+    display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;
+  }
+  .login-servidor p{color:var(--muted);font-size:12px;line-height:1.45;margin:6px 0 10px;}
+  .login-servidor a{
+    display:block;text-decoration:none;text-align:center;
+    padding:12px;border-radius:12px;font-size:13px;font-weight:700;
+  }
 
   .toast{
     position:fixed;right:18px;bottom:18px;z-index:40;
@@ -314,7 +451,8 @@
   .banner.on{display:block;}
 
   @media (max-width:980px){
-    .kpis,.pdf-layout,.form-grid,.form-grid.wide{grid-template-columns:1fr 1fr;}
+    .kpis,.pdf-layout,.form-grid,.form-grid.wide,.perfil-kpis{grid-template-columns:1fr 1fr;}
+    .turno-hoy{grid-template-columns:1fr;}
     .sidebar{width:78px;padding:12px 8px;}
     .brand div,.nav-btn span,.side-user .who div,.side-actions,.nav-label{display:none;}
     .brand{justify-content:center;padding-bottom:10px;}
@@ -328,7 +466,8 @@
     #vista-informe{display:block !important;}
     .paper-stage{background:white;border:none;padding:0;box-shadow:none;}
     .hoja{box-shadow:none;min-height:auto;border-radius:0;}
-    .pdf-band,.pdf-sum div,.hoja th{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .barra-tec b,.pdf-band,.pdf-sum div,.hoja th{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .excel-informe{display:none !important;}
   }
   @page{size:A4;margin:12mm;}
 </style>
@@ -337,7 +476,7 @@
 <div class="app">
   <aside class="sidebar">
     <div class="brand">
-      <img src="logo.png" alt="Soporte TIC"/>
+      <img src="logo.png" alt="AmbIenTIC CSF"/>
       <div>
         <h1>Soporte TIC</h1>
         <p>Panel de administración</p>
@@ -350,20 +489,38 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         <span>Solicitudes</span>
       </button>
-      <button class="nav-btn" data-tab="informe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
-        <span>Informe PDF</span>
+      <button class="nav-btn" data-tab="perfil" id="menu-tecnico" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3"/><path d="M5 19a7 7 0 0 1 14 0"/></svg>
+        <span>Mi perfil</span>
       </button>
-      <div class="nav-label">Gestión</div>
-      <button class="nav-btn" data-tab="tecnicos">
+      <a class="nav-btn" id="nav-glpi-tecnico" hidden href="https://miayudatic.sena.edu.co/public/khub/index.php?redirect=%2Ffront%2Fcentral.php%3F&amp;noAUTO=1" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
+        <span>GLPI</span>
+      </a>
+      <div id="menu-admin">
+        <div class="nav-label">Super admin</div>
+        <button class="nav-btn" data-tab="informe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+          <span>Informes</span>
+        </button>
+        <button class="nav-btn" data-tab="agenda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <span>Agenda</span>
+        </button>
+        <button class="nav-btn" data-tab="instructores">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M8 6V4h8v2M8 12h8M8 16h5"/></svg>
+          <span>Instructores</span>
+        </button>
+        <a class="nav-btn" href="https://miayudatic.sena.edu.co/public/khub/index.php?redirect=%2Ffront%2Fcentral.php%3F&amp;noAUTO=1" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
+          <span>GLPI</span>
+        </a>
+      </div>
+      <div class="nav-label" id="nav-gestion">Gestión</div>
+      <button class="nav-btn" data-tab="tecnicos" id="nav-tecnicos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="3"/><path d="M19 8v6M22 11h-6"/></svg>
         <span>Técnicos</span>
         <em class="lock" id="lock-tecnicos">●</em>
-      </button>
-      <button class="nav-btn" data-tab="agenda">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        <span>Agenda</span>
-        <em class="lock" id="lock-agenda">●</em>
       </button>
     </nav>
 
@@ -388,6 +545,8 @@
         <p id="sub-vista">Lo que están reportando los salones en este momento.</p>
       </div>
       <div class="top-actions">
+        <a class="ghost btn-glpi" id="btn-glpi" hidden href="https://miayudatic.sena.edu.co/public/khub/index.php?redirect=%2Ffront%2Fcentral.php%3F&amp;noAUTO=1" target="_blank" rel="noopener noreferrer">Abrir GLPI</a>
+        <button class="ghost" id="btn-tema" type="button">Modo claro</button>
         <div class="clock" id="reloj">—</div>
         <button class="ghost" id="btn-refrescar">Actualizar</button>
       </div>
@@ -419,6 +578,63 @@
                 <button class="chip" data-estado="En Proceso">En proceso</button>
                 <button class="chip" data-estado="Resuelto">Resueltos</button>
               </div>
+              <button class="ghost" id="btn-eliminar-casos" type="button" hidden>Eliminar seleccionados</button>
+            </div>
+          </div>
+          <div style="overflow:auto;">
+            <table>
+              <thead>
+                <tr id="cabeza-tickets">
+                  <th>Ticket</th>
+                  <th>Salón</th>
+                  <th>Reporte</th>
+                  <th>Técnico</th>
+                  <th>Estado</th>
+                  <th>Pedido</th>
+                  <th>Cierre</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tabla-tickets">
+                <tr><td colspan="8" class="empty">Cargando solicitudes…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="vista" id="vista-perfil">
+        <article class="turno-hoy" id="jornada" data-estado="libre">
+          <div>
+            <div class="turno-kicker">Hora laboral</div>
+            <div class="turno-dia-nombre" id="jornada-dia">Hoy</div>
+            <div class="turno-marcas">
+              <span class="turno-estado" id="jornada-estado">Libre</span>
+              <span class="turno-sede" id="jornada-sede"></span>
+            </div>
+          </div>
+          <div class="turno-cuerpo">
+            <div class="turno-horas" id="jornada-hora"><div class="turno-libre-titulo">Día libre</div></div>
+            <div class="turno-pista" id="jornada-falta">Entra para ver tu turno.</div>
+            <div class="turno-barra" id="jornada-barra-caja" hidden><span id="jornada-barra"></span></div>
+          </div>
+        </article>
+        <div class="kpis perfil-kpis">
+          <article class="kpi"><i class="dot-wait"></i><div class="tag">Llegaron</div><div class="num" id="perfil-llegaron">–</div><div class="hint">Casos nuevos, sin cerrar</div></article>
+          <article class="kpi"><i class="dot-run"></i><div class="tag">En mis manos</div><div class="num" id="perfil-proceso">–</div><div class="hint">Los que estás atendiendo</div></article>
+          <article class="kpi"><i class="dot-ok"></i><div class="tag">Hechos</div><div class="num" id="perfil-hechos">–</div><div class="hint">Casos que ya cerraste</div></article>
+        </div>
+        <div class="panel">
+          <div class="panel-h">
+            <div>
+              <h3 id="perfil-titulo">Casos del técnico</h3>
+              <span id="perfil-conteo">Entra con tu cuenta de técnico.</span>
+            </div>
+            <div class="chips" id="chips-perfil">
+              <button class="chip on" type="button" data-estado="todos">Todos</button>
+              <button class="chip" type="button" data-estado="Pendiente">Pendientes</button>
+              <button class="chip" type="button" data-estado="En Proceso">En proceso</button>
+              <button class="chip" type="button" data-estado="Resuelto">Resueltos</button>
             </div>
           </div>
           <div style="overflow:auto;">
@@ -428,13 +644,14 @@
                   <th>Ticket</th>
                   <th>Salón</th>
                   <th>Reporte</th>
-                  <th>Técnico</th>
                   <th>Estado</th>
+                  <th>Pedido</th>
+                  <th>Cierre</th>
                   <th></th>
                 </tr>
               </thead>
-              <tbody id="tabla-tickets">
-                <tr><td colspan="6" class="empty">Cargando solicitudes…</td></tr>
+              <tbody id="tabla-perfil">
+                <tr><td colspan="7" class="empty">Entra con la cuenta de técnico para ver tus casos.</td></tr>
               </tbody>
             </table>
           </div>
@@ -446,7 +663,7 @@
           <div class="panel">
             <div class="panel-h"><h3>Sesión del informe</h3></div>
             <div class="pdf-controls">
-              <p class="lead">Arma el documento de esta sesión y guárdalo como PDF. Incluye los números del día, los tickets que elijas y, si quieres, la agenda.</p>
+              <p class="lead">Arma el documento y guárdalo como PDF. Resume cuántos casos lleva cada técnico y cuántos se hicieron en cada mes.</p>
               <div class="field">
                 <label>Qué tickets entran</label>
                 <select id="pdf-estado">
@@ -458,8 +675,10 @@
               </div>
               <label class="check"><input type="checkbox" id="pdf-agenda" checked/> Incluir cronograma de turnos</label>
               <label class="check"><input type="checkbox" id="pdf-firma" checked/> Dejar espacio de firma</label>
-              <button class="solid" id="btn-pdf">Guardar informe en PDF</button>
+              <button class="solid" id="btn-pdf" type="button">Guardar informe en PDF</button>
               <p class="lead">En la ventana de impresión elige <strong>Guardar como PDF</strong> o una impresora.</p>
+              <button class="solid" id="btn-excel" type="button">Descargar Excel</button>
+              <p class="lead">Se guarda en Descargas y se abre en Excel. Cada fila es un caso, con el técnico que lo atendió.</p>
             </div>
           </div>
           <div class="paper-stage">
@@ -481,64 +700,108 @@
         <div class="panel">
           <div class="panel-h"><h3>Equipo registrado</h3><span id="conteo-tecnicos"></span></div>
           <table>
-            <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th></tr></thead>
-            <tbody id="tabla-tecnicos"><tr><td colspan="4" class="empty">Cargando equipo…</td></tr></tbody>
+            <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="tabla-tecnicos"><tr><td colspan="5" class="empty">Cargando equipo…</td></tr></tbody>
           </table>
         </div>
       </section>
 
       <section class="vista" id="vista-agenda">
         <div class="panel">
-          <div class="panel-h"><div><h3>Asignar turno</h3><span>Día, sede y horario de cada técnico.</span></div></div>
-          <div class="form-grid wide">
-            <div class="field">
-              <label>Técnico</label>
-              <select id="agenda-tecnico-id"><option value="">Selecciona…</option></select>
-            </div>
-            <div class="field">
-              <label>Sede</label>
-              <select id="agenda-sede">
-                <option>Sede Principal (Centro)</option>
-                <option>Sede Norte (Tecnológica)</option>
-                <option>Sede Sur (Industrial)</option>
-                <option>Sede Occidente</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Día</label>
-              <select id="agenda-dia">
-                <option>Lunes</option><option>Martes</option><option>Miércoles</option>
-                <option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option>
-              </select>
-            </div>
-            <div class="field"><label>Inicio</label><input id="agenda-inicio" type="time"/></div>
-            <div class="field"><label>Fin</label><input id="agenda-fin" type="time"/></div>
-            <div class="field span"><label>Observación</label><input id="agenda-desc" placeholder="Turno de soporte presencial, cobertura de laboratorios…"/></div>
+          <div class="panel-h"><div><h3>Horario de la semana</h3><span>En cada día escribes de qué hora a qué hora y eliges Principal o Salitre.</span></div></div>
+          <div style="overflow:auto;">
+            <table class="semana">
+              <thead>
+                <tr>
+                  <th>Técnico</th>
+                  <th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th>
+                  <th>Viernes</th><th>Sábado</th><th>Domingo</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-agenda"><tr><td colspan="8" class="empty">Cargando cronograma…</td></tr></tbody>
+            </table>
           </div>
-          <div class="form-actions"><button class="solid" id="btn-turno">Agregar al cronograma</button></div>
         </div>
+      </section>
+
+      <section class="vista" id="vista-instructores">
         <div class="panel">
-          <div class="panel-h"><h3>Cronograma</h3></div>
-          <table>
-            <thead><tr><th>Técnico</th><th>Sede</th><th>Día</th><th>Horario</th><th>Nota</th></tr></thead>
-            <tbody id="tabla-agenda"><tr><td colspan="5" class="empty">Cargando cronograma…</td></tr></tbody>
-          </table>
+          <div class="panel-h">
+            <div>
+              <h3>Horario de instructores</h3>
+              <span id="instructores-archivo">Todavía no hay un Excel cargado.</span>
+            </div>
+          </div>
+          <label class="caja-archivo" id="caja-instructores">
+            <strong>Suelta aquí la programación del trimestre</strong>
+            <span>Es el Excel que se cambia cada tres meses. El formulario usa el instructor del ambiente según la fecha y la hora.</span>
+            <input id="archivo-instructores" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+          </label>
+          <div class="panel-h" style="border-top:1px solid var(--line);">
+            <span id="instructores-hoy"></span>
+            <input class="search" id="buscar-instructores" placeholder="Buscar ambiente o instructor"/>
+          </div>
+          <div style="overflow:auto;max-height:520px;">
+            <table class="semana">
+              <thead id="instructores-head"></thead>
+              <tbody id="tabla-instructores"><tr><td colspan="4" class="empty">La programación aparece aquí cuando subas el Excel.</td></tr></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </div>
   </section>
 </div>
 
+<div class="modal" id="modal-formulario">
+  <div class="modal-card perfil">
+    <h3>Enviar formulario</h3>
+    <p class="note">El caso ya quedó resuelto. Si quieres, se abre el formulario de atención con estos datos. Allá confirmas el envío y llega al correo.</p>
+    <ul class="form-datos" id="formulario-datos"></ul>
+    <div class="modal-actions">
+      <button type="button" class="ghost" id="btn-formulario-no">Ahora no</button>
+      <button type="button" class="solid" id="btn-formulario-si">Abrir formulario lleno</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="modal-login">
   <form class="modal-card" id="form-login">
-    <img src="logo.png" alt=""/>
+    <div class="login-logo"><img src="logo.png" alt="AmbIenTIC CSF"/></div>
     <h3>Entrar al panel</h3>
-    <p class="note" id="login-note">Usa tu correo de administrador para abrir técnicos, agenda y firmar el informe.</p>
+    <p class="note" id="login-note">Entra con el correo tal como está en Técnicos. El técnico abre su perfil; el super admin abre el informe y la agenda.</p>
     <div class="field"><label>Correo</label><input id="login-correo" type="email" autocomplete="username" placeholder="admin@sena.edu.co"/></div>
     <div class="field"><label>Contraseña</label><input id="login-pass" type="password" autocomplete="current-password" placeholder="Contraseña"/></div>
     <div class="modal-actions">
       <button type="button" class="ghost" id="btn-cerrar-login">Cancelar</button>
       <button type="submit" class="solid">Entrar</button>
+    </div>
+    <div class="login-servidor">
+      <strong>Servidor</strong>
+      <p>Este panel es el servidor de este computador. Los ambientes instalados como estudiante mandan los casos aquí.</p>
+      <p id="login-direccion">Buscando la dirección que debe escribir el otro computador...</p>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="modal-perfil">
+  <form class="modal-card perfil" id="form-perfil">
+    <h3>Editar perfil</h3>
+    <p class="note">Cambia el nombre, el correo, el estado o la contraseña. Si dejas la contraseña vacía, se queda la actual.</p>
+    <input type="hidden" id="edit-id"/>
+    <div class="field"><label>Nombre</label><input id="edit-nombre" placeholder="Nombre y apellido"/></div>
+    <div class="field"><label>Correo</label><input id="edit-correo" type="email" placeholder="tecnico@sena.edu.co"/></div>
+    <div class="field">
+      <label>Estado</label>
+      <select id="edit-estado">
+        <option>Activo</option>
+        <option>Inactivo</option>
+      </select>
+    </div>
+    <div class="field"><label>Nueva contraseña</label><input id="edit-pass" type="password" placeholder="Déjala vacía para no cambiarla" autocomplete="new-password"/></div>
+    <div class="modal-actions">
+      <button type="button" class="ghost" id="btn-cerrar-perfil">Cancelar</button>
+      <button type="submit" class="solid">Guardar perfil</button>
     </div>
   </form>
 </div>
@@ -546,18 +809,24 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const API = "http://127.0.0.1:5000";
+const API = (location.protocol === "http:" || location.protocol === "https:")
+  ? location.origin
+  : "http://127.0.0.1:5000";
 const TITULOS = {
   tickets: ["Solicitudes", "Lo que están reportando los salones en este momento."],
-  informe: ["Informe PDF", "Documento de la sesión, listo para guardar o imprimir."],
-  tecnicos: ["Técnicos", "Cuentas que pueden atender y quedar en el informe."],
-  agenda: ["Agenda", "Turnos por día y por sede."]
+  perfil: ["Mi perfil", "Los casos que te llegan y los que ya cerraste."],
+  informe: ["Informes", "El PDF de la sesión y el Excel, caso por caso, con el técnico que atendió."],
+  tecnicos: ["Técnicos", "Cuentas del equipo. Puedes editar nombre, correo, estado y contraseña."],
+  agenda: ["Agenda", "De lunes a domingo: hora y sede de cada técnico."],
+  instructores: ["Instructores", "La programación del trimestre. Cada tres meses se reemplaza el Excel."]
 };
 
 let ticketsCache = [];
 let tecnicosCache = [];
 let agendaCache = [];
+let instructoresCache = { nombre: "", actualizado: "", filas: [] };
 let filtroEstado = "todos";
+let filtroPerfil = "todos";
 let usuarioSesion = null;
 let toastTimer = null;
 
@@ -579,20 +848,31 @@ function esAdmin() {
   return usuarioSesion && usuarioSesion.rol === "super_admin";
 }
 
+function esTecnico() {
+  return usuarioSesion && usuarioSesion.rol === "tecnico";
+}
+
 function pintarSesion() {
   const nombre = document.getElementById("sesion-nombre");
   const rol = document.getElementById("sesion-rol");
   const avatar = document.getElementById("avatar");
   const btn = document.getElementById("btn-sesion");
   const abierto = esAdmin();
+  document.getElementById("menu-admin").classList.toggle("on", abierto);
+  document.getElementById("btn-glpi").hidden = !usuarioSesion;
+  document.getElementById("nav-glpi-tecnico").hidden = !esTecnico();
+  document.getElementById("menu-tecnico").hidden = !esTecnico();
+  document.getElementById("nav-tecnicos").hidden = !abierto;
+  document.getElementById("nav-gestion").hidden = !abierto;
   document.getElementById("lock-tecnicos").textContent = abierto ? "" : "●";
-  document.getElementById("lock-agenda").textContent = abierto ? "" : "●";
+  document.querySelector(".brand p").textContent = esTecnico() ? "Perfil del técnico" : "Panel de administración";
   if (!usuarioSesion) {
     nombre.textContent = "Sin sesión";
     rol.textContent = "Entra para gestionar el equipo";
     avatar.textContent = "?";
     btn.textContent = "Iniciar sesión";
     btn.className = "solid";
+    if (document.getElementById("tabla-tickets")) pintarTickets();
     return;
   }
   nombre.textContent = usuarioSesion.nombre;
@@ -601,10 +881,11 @@ function pintarSesion() {
   btn.textContent = "Cerrar sesión";
   btn.className = "ghost";
   sessionStorage.setItem("tic_admin_sesion", JSON.stringify(usuarioSesion));
+  if (document.getElementById("tabla-tickets")) pintarTickets();
 }
 
 function abrirLogin(nota) {
-  document.getElementById("login-note").textContent = nota || "Usa tu correo de administrador para abrir técnicos, agenda y firmar el informe.";
+  document.getElementById("login-note").textContent = nota || "Entra con el correo tal como está en Técnicos. El técnico abre su perfil; el super admin abre el informe y la agenda.";
   document.getElementById("modal-login").classList.add("on");
   document.getElementById("login-correo").focus();
 }
@@ -614,8 +895,13 @@ function cerrarLogin() {
 }
 
 function cambiarVista(tab) {
-  if ((tab === "tecnicos" || tab === "agenda") && !esAdmin()) {
-    abrirLogin("Esa sección es del super admin. Entra con esa cuenta para continuar.");
+  if ((tab === "informe" || tab === "agenda" || tab === "tecnicos" || tab === "instructores") && !esAdmin()) {
+    const aviso = tab === "informe"
+      ? "El informe PDF es solo del super admin. Entra con esa cuenta para continuar."
+      : tab === "agenda"
+        ? "La agenda es solo del super admin. Entra con esa cuenta para continuar."
+        : "Esa sección es del super admin. Entra con esa cuenta para continuar.";
+    abrirLogin(aviso);
     return;
   }
   document.querySelectorAll(".vista").forEach(v => v.classList.remove("active"));
@@ -626,7 +912,9 @@ function cambiarVista(tab) {
   document.getElementById("sub-vista").textContent = sub;
   if (tab === "tecnicos") pintarTecnicos();
   if (tab === "agenda") pintarAgenda();
+  if (tab === "instructores") pintarInstructores();
   if (tab === "informe") pintarInforme();
+  if (tab === "perfil") pintarPerfil();
 }
 
 function claseEstado(estado) {
@@ -638,6 +926,8 @@ function claseEstado(estado) {
 function opcionesTecnicos(actual) {
   const base = [`<option value="Sin asignar"${actual === "Sin asignar" ? " selected" : ""}>Sin asignar</option>`];
   tecnicosCache.forEach(tec => {
+    const inactivo = String(tec.estado || "").toLowerCase() === "inactivo";
+    if (inactivo && tec.nombre !== actual) return;
     base.push(`<option value="${esc(tec.nombre)}"${actual === tec.nombre ? " selected" : ""}>${esc(tec.nombre)}</option>`);
   });
   return base.join("");
@@ -663,31 +953,109 @@ function pintarBarra(stats) {
     <span class="b-ok" style="width:${p(stats.resueltos)}%"></span>`;
 }
 
-function pintarTickets() {
-  const filas = ticketsVisibles();
-  const tbody = document.getElementById("tabla-tickets");
-  document.getElementById("conteo-tickets").textContent = filas.length === 1
-    ? "1 solicitud en esta vista"
-    : `${filas.length} solicitudes en esta vista`;
-  if (!filas.length) {
-    tbody.innerHTML = `<tr><td colspan="6" class="empty">No hay solicitudes con ese filtro.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = filas.map(t => `
+const casosMarcados = new Set();
+
+function filaTicket(t, prefijo, ocultarTecnico = false) {
+  const cerrado = t.estado === "Resuelto";
+  const bloqueo = cerrado ? " disabled" : "";
+  const puedeBorrar = prefijo === "" && esAdmin();
+  const celdaMarca = puedeBorrar
+    ? `<td><input class="marca-caso" type="checkbox" data-marcar="${t.id}" ${casosMarcados.has(String(t.id)) ? "checked" : ""}/></td>`
+    : "";
+  const celdaTecnico = ocultarTecnico
+    ? ""
+    : `<td><select class="mini" id="${prefijo}tec-${t.id}"${bloqueo}>${opcionesTecnicos(t.tecnico)}</select></td>`;
+  const accion = cerrado
+    ? `<span class="pill st-Resuelto">Cerrado</span>`
+    : `<button class="btn-mini" data-guardar="${t.id}" data-prefijo="${prefijo}">Guardar</button>`;
+  const borrar = puedeBorrar
+    ? `<button class="btn-mini peligro" data-eliminar="${t.id}">Eliminar</button>`
+    : "";
+  return `
     <tr>
-      <td><span class="code">${esc(t.codigo)}</span><span class="sub">${esc(t.fecha)}</span></td>
+      ${celdaMarca}
+      <td><span class="code">${esc(t.codigo)}</span></td>
       <td><strong>Salón ${esc(t.salon || "Sin especificar")}</strong></td>
       <td><strong>${esc(t.categoria)}</strong><span class="sub">${esc(t.descripcion)}</span></td>
-      <td><select class="mini" id="tec-${t.id}">${opcionesTecnicos(t.tecnico)}</select></td>
+      ${celdaTecnico}
       <td>
-        <select class="mini" id="estado-${t.id}">
+        <select class="mini" id="${prefijo}estado-${t.id}"${bloqueo}>
           <option ${t.estado === "Pendiente" ? "selected" : ""}>Pendiente</option>
           <option ${t.estado === "En Proceso" ? "selected" : ""}>En Proceso</option>
           <option ${t.estado === "Resuelto" ? "selected" : ""}>Resuelto</option>
         </select>
       </td>
-      <td><button class="btn-mini" data-guardar="${t.id}">Guardar</button></td>
-    </tr>`).join("");
+      <td><span class="fecha-pedido">${esc(fechaLegible(t.fecha))}</span></td>
+      <td><span class="${t.fecha_cierre ? "fecha-solucion" : "fecha-vacia"}">${t.fecha_cierre ? esc(fechaLegible(t.fecha_cierre)) : "—"}</span></td>
+      <td>${accion} ${borrar}</td>
+    </tr>`;
+}
+
+function pintarTickets() {
+  const filas = ticketsVisibles();
+  const tbody = document.getElementById("tabla-tickets");
+  const cabeza = document.getElementById("cabeza-tickets");
+  const boton = document.getElementById("btn-eliminar-casos");
+  const admin = esAdmin();
+  if (cabeza) {
+    cabeza.innerHTML = `
+      ${admin ? `<th><input class="marca-caso" type="checkbox" id="marcar-todo" title="Seleccionar todo"/></th>` : ""}
+      <th>Ticket</th><th>Salón</th><th>Reporte</th><th>Técnico</th>
+      <th>Estado</th><th>Pedido</th><th>Cierre</th><th></th>`;
+  }
+  if (boton) boton.hidden = !admin;
+  document.getElementById("conteo-tickets").textContent = filas.length === 1
+    ? "1 solicitud en esta vista"
+    : `${filas.length} solicitudes en esta vista`;
+  if (!filas.length) {
+    tbody.innerHTML = `<tr><td colspan="${admin ? 9 : 8}" class="empty">No hay solicitudes con ese filtro.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filas.map(t => filaTicket(t, "")).join("");
+  const todo = document.getElementById("marcar-todo");
+  if (todo) todo.checked = filas.every(t => casosMarcados.has(String(t.id)));
+}
+
+function casoDelTecnico(t) {
+  const nombre = (usuarioSesion && usuarioSesion.nombre || "").trim().toLowerCase();
+  return nombre && (t.tecnico || "").trim().toLowerCase() === nombre;
+}
+
+function pintarPerfil() {
+  const tbody = document.getElementById("tabla-perfil");
+  if (!esTecnico()) {
+    document.getElementById("perfil-llegaron").textContent = "–";
+    document.getElementById("perfil-proceso").textContent = "–";
+    document.getElementById("perfil-hechos").textContent = "–";
+    document.getElementById("perfil-titulo").textContent = "Casos del técnico";
+    document.getElementById("perfil-conteo").textContent = "Entra con tu cuenta de técnico.";
+    pintarJornada();
+    tbody.innerHTML = `<tr><td colspan="7" class="empty">Entra con la cuenta de técnico para ver tus casos.</td></tr>`;
+    return;
+  }
+  const llegaron = ticketsCache.filter(t => t.estado === "Pendiente");
+  const enManos = ticketsCache.filter(t => t.estado === "En Proceso" && casoDelTecnico(t));
+  const hechos = ticketsCache.filter(t => t.estado === "Resuelto" && casoDelTecnico(t));
+  document.getElementById("perfil-llegaron").textContent = llegaron.length;
+  document.getElementById("perfil-proceso").textContent = enManos.length;
+  document.getElementById("perfil-hechos").textContent = hechos.length;
+  document.getElementById("perfil-titulo").textContent = usuarioSesion.nombre;
+  pintarJornada();
+  const grupos = { Pendiente: llegaron, "En Proceso": enManos, Resuelto: hechos };
+  const filas = filtroPerfil === "todos" ? [...llegaron, ...enManos, ...hechos] : (grupos[filtroPerfil] || []);
+  document.getElementById("perfil-conteo").textContent = filas.length === 1
+    ? "1 caso en esta vista."
+    : `${filas.length} casos en esta vista.`;
+  tbody.innerHTML = filas.length
+    ? filas.map(t => filaTicket(t, "perfil-", true)).join("")
+    : `<tr><td colspan="7" class="empty">No hay casos con ese filtro.</td></tr>`;
+}
+
+function fechaLegible(valor) {
+  const match = String(valor || "").match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if (!match) return valor ? String(valor) : "—";
+  const fecha = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4]), Number(match[5]));
+  return fecha.toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" });
 }
 
 function horaLegible(valor) {
@@ -704,12 +1072,9 @@ function horaLegible(valor) {
 
 function pintarTecnicos() {
   const tbody = document.getElementById("tabla-tecnicos");
-  const select = document.getElementById("agenda-tecnico-id");
   document.getElementById("conteo-tecnicos").textContent = `${tecnicosCache.length} cuentas`;
-  select.innerHTML = `<option value="">Selecciona…</option>` + tecnicosCache
-    .map(t => `<option value="${t.id}">${esc(t.nombre)}</option>`).join("");
   if (!tecnicosCache.length) {
-    tbody.innerHTML = `<tr><td colspan="4" class="empty">Todavía no hay técnicos registrados.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="empty">Todavía no hay técnicos registrados.</td></tr>`;
     return;
   }
   tbody.innerHTML = tecnicosCache.map(t => `
@@ -718,23 +1083,212 @@ function pintarTecnicos() {
       <td>${esc(t.correo)}</td>
       <td><span class="pill st-rol">${esc(t.rol === "super_admin" ? "Super admin" : t.rol)}</span></td>
       <td>${esc(t.estado || "Activo")}</td>
+      <td><button type="button" class="btn-mini" data-editar="${esc(t.id)}">Editar</button></td>
     </tr>`).join("");
+}
+
+function abrirEditarPerfil(id) {
+  const perfil = tecnicosCache.find(t => String(t.id) === String(id));
+  if (!perfil) return;
+  document.getElementById("edit-id").value = perfil.id;
+  document.getElementById("edit-nombre").value = perfil.nombre || "";
+  document.getElementById("edit-correo").value = perfil.correo || "";
+  document.getElementById("edit-estado").value = String(perfil.estado || "").toLowerCase() === "inactivo" ? "Inactivo" : "Activo";
+  document.getElementById("edit-pass").value = "";
+  document.getElementById("modal-perfil").classList.add("on");
+  document.getElementById("edit-nombre").focus();
+}
+
+function cerrarEditarPerfil() {
+  document.getElementById("modal-perfil").classList.remove("on");
+}
+
+async function guardarPerfil(evento) {
+  evento.preventDefault();
+  const id = document.getElementById("edit-id").value;
+  const nombre = document.getElementById("edit-nombre").value.trim();
+  const correo = document.getElementById("edit-correo").value.trim();
+  const estado = document.getElementById("edit-estado").value;
+  const password = document.getElementById("edit-pass").value.trim();
+  if (!nombre || !correo) {
+    toast("Completa nombre y correo.", true);
+    return;
+  }
+  try {
+    const data = await leerJson(`${API}/api/admin/tecnicos/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nombre, correo, estado, password })
+    });
+    if (usuarioSesion && String(usuarioSesion.id) === String(id)) {
+      usuarioSesion.nombre = data.nombre;
+      if (estado === "Inactivo") {
+        usuarioSesion = null;
+        sessionStorage.removeItem("tic_admin_sesion");
+      }
+      pintarSesion();
+    }
+    cerrarEditarPerfil();
+    toast("Perfil actualizado.");
+    cargarDashboard();
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+
+const DIAS_SEMANA = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+
+function diaHoy() {
+  return ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"][new Date().getDay()];
+}
+
+function minutosDe(valor) {
+  const texto = String(valor || "").trim().replace(/(\d)\.(\d)/, "$1:$2");
+  const ampm = texto.match(/^(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)$/i);
+  if (ampm) {
+    let hora = Number(ampm[1]) % 12;
+    if (/p/i.test(ampm[3])) hora += 12;
+    return hora * 60 + Number(ampm[2]);
+  }
+  const match = texto.match(/^(\d{1,2}):(\d{2})/);
+  if (!match) return null;
+  return Number(match[1]) * 60 + Number(match[2]);
+}
+
+function textoDuracion(minutos) {
+  const total = Math.max(0, minutos);
+  const horas = Math.floor(total / 60);
+  const resto = total % 60;
+  if (horas && resto) return `${horas} h ${resto} min`;
+  if (horas) return `${horas} h`;
+  return `${resto} min`;
+}
+
+function pintarJornada() {
+  const tarjeta = document.getElementById("jornada");
+  const dia = document.getElementById("jornada-dia");
+  const estado = document.getElementById("jornada-estado");
+  const hora = document.getElementById("jornada-hora");
+  const falta = document.getElementById("jornada-falta");
+  const sede = document.getElementById("jornada-sede");
+  const caja = document.getElementById("jornada-barra-caja");
+  const barra = document.getElementById("jornada-barra");
+  const hoy = diaHoy();
+  const marcar = (modo, texto, detalle, avance) => {
+    tarjeta.dataset.estado = modo;
+    dia.textContent = hoy;
+    estado.textContent = texto;
+    falta.textContent = detalle;
+    caja.hidden = avance == null;
+    if (avance != null) barra.style.width = `${Math.max(0, Math.min(100, avance))}%`;
+  };
+  const horasDe = (inicio, fin) => `
+    <div class="turno-bloque"><b>${esc(horaLegible(inicio))}</b><span>Empieza</span></div>
+    <span class="turno-flecha">→</span>
+    <div class="turno-bloque"><b>${esc(horaLegible(fin))}</b><span>Termina</span></div>`;
+  if (!esTecnico()) {
+    sede.textContent = "";
+    hora.innerHTML = `<div class="turno-libre-titulo">—</div>`;
+    marcar("libre", "Sin sesión", "El turno se ve al entrar como técnico.", null);
+    return;
+  }
+  const nombre = (usuarioSesion.nombre || "").trim().toLowerCase();
+  const turnos = agendaCache.filter(ev => (ev.tecnico || "").trim().toLowerCase() === nombre && ev.dia === hoy);
+  if (!turnos.length) {
+    sede.textContent = "";
+    hora.innerHTML = `<div class="turno-libre-titulo">Día libre</div>`;
+    marcar("libre", "Libre", `Hoy ${hoy.toLowerCase()} no tienes turno.`, null);
+    return;
+  }
+  const ahora = new Date().getHours() * 60 + new Date().getMinutes();
+  const franjas = turnos.map(ev => ({
+    ...ev,
+    inicioMin: minutosDe(ev.inicio),
+    finMin: minutosDe(ev.fin)
+  })).filter(ev => ev.inicioMin != null && ev.finMin != null)
+    .sort((a, b) => a.inicioMin - b.inicioMin);
+  const actual = franjas.find(ev => ahora >= ev.inicioMin && ahora < ev.finMin);
+  const siguiente = franjas.find(ev => ahora < ev.inicioMin);
+  const elegido = actual || siguiente || franjas[franjas.length - 1];
+  sede.textContent = elegido.sede ? sedeElegida(elegido.sede) : "";
+  hora.innerHTML = horasDe(elegido.inicio, elegido.fin);
+  if (actual) {
+    const total = Math.max(1, actual.finMin - actual.inicioMin);
+    marcar("ahora", "En turno", `Faltan ${textoDuracion(actual.finMin - ahora)} para terminar.`, ((ahora - actual.inicioMin) / total) * 100);
+  } else if (siguiente) {
+    marcar("pronto", "Por empezar", `Empieza en ${textoDuracion(siguiente.inicioMin - ahora)}.`, 0);
+  } else {
+    marcar("fin", "Terminado", "El turno de hoy ya terminó.", 100);
+  }
+}
+
+function horaCampo(valor) {
+  const minutos = minutosDe(valor);
+  if (minutos == null) return "";
+  const hora = Math.floor(minutos / 60);
+  const resto = minutos % 60;
+  return `${String(hora).padStart(2, "0")}:${String(resto).padStart(2, "0")}`;
+}
+
+function sedeElegida(sede) {
+  return /salitre/i.test(sede || "") ? "Salitre" : "Principal";
 }
 
 function pintarAgenda() {
   const tbody = document.getElementById("tabla-agenda");
-  if (!agendaCache.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="empty">No hay turnos programados.</td></tr>`;
+  const tecnicos = tecnicosCache
+    .filter(t => t.rol === "tecnico" && String(t.estado || "").toLowerCase() !== "inactivo")
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+  if (!tecnicos.length) {
+    tbody.innerHTML = `<tr><td colspan="8" class="empty">No hay técnicos para armar la semana.</td></tr>`;
     return;
   }
-  tbody.innerHTML = agendaCache.map(ev => `
-    <tr>
-      <td><strong>${esc(ev.tecnico)}</strong></td>
-      <td>${esc(ev.sede)}</td>
-      <td>${esc(ev.dia)}</td>
-      <td>${esc(horaLegible(ev.inicio))} – ${esc(horaLegible(ev.fin))}</td>
-      <td>${esc(ev.descripcion || "Sin observación")}</td>
-    </tr>`).join("");
+  tbody.innerHTML = tecnicos.map(tec => {
+    const celdas = DIAS_SEMANA.map(dia => {
+      const turno = agendaCache.find(ev =>
+        String(ev.tecnico_id) === String(tec.id) && ev.dia === dia
+      ) || agendaCache.find(ev =>
+        (ev.tecnico || "").trim().toLowerCase() === tec.nombre.trim().toLowerCase() && ev.dia === dia
+      );
+      const sede = sedeElegida(turno && turno.sede);
+      return `<td>
+        <div class="turno-dia" data-tec="${tec.id}" data-dia="${dia}">
+          <input class="turno-ini" type="time" value="${horaCampo(turno && turno.inicio)}" aria-label="Inicio ${esc(dia)}"/>
+          <input class="turno-fin" type="time" value="${horaCampo(turno && turno.fin)}" aria-label="Fin ${esc(dia)}"/>
+          <select class="turno-sede" aria-label="Sede ${esc(dia)}">
+            <option${sede === "Principal" ? " selected" : ""}>Principal</option>
+            <option${sede === "Salitre" ? " selected" : ""}>Salitre</option>
+          </select>
+        </div>
+      </td>`;
+    }).join("");
+    return `<tr><td><strong>${esc(tec.nombre)}</strong></td>${celdas}</tr>`;
+  }).join("");
+}
+
+async function guardarCelda(celda) {
+  const inicio = celda.querySelector(".turno-ini").value;
+  const fin = celda.querySelector(".turno-fin").value;
+  const sede = celda.querySelector(".turno-sede").value;
+  if ((inicio && !fin) || (!inicio && fin)) return;
+  try {
+    await leerJson(`${API}/api/admin/agenda`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        tecnico_id: celda.dataset.tec,
+        dia: celda.dataset.dia,
+        hora_inicio: inicio,
+        hora_fin: fin,
+        sede,
+        creado_por: usuarioSesion ? usuarioSesion.nombre : "Super Admin"
+      })
+    });
+    toast(inicio ? "Horario guardado." : "Día dejado libre.");
+    cargarDashboard();
+  } catch (error) {
+    toast(error.message, true);
+  }
 }
 
 function ticketsInforme() {
@@ -742,21 +1296,56 @@ function ticketsInforme() {
   return ticketsCache.filter(t => estado === "todos" || t.estado === estado);
 }
 
+function partesFecha(fecha) {
+  const match = String(fecha || "").match(/^(\d{4})-(\d{2})/);
+  if (!match) return null;
+  return { anio: match[1], mes: Number(match[2]) };
+}
+
+function nombreMes(partes) {
+  if (!partes) return "Sin fecha";
+  const fecha = new Date(Number(partes.anio), partes.mes - 1, 1);
+  const texto = fecha.toLocaleDateString("es-CO", { month: "long", year: "numeric" });
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 function pintarInforme() {
   const lista = ticketsInforme();
-  const contar = estado => lista.filter(t => t.estado === estado).length;
   const ahora = new Date();
   const fecha = ahora.toLocaleString("es-CO", { dateStyle: "full", timeStyle: "short" });
   const autor = usuarioSesion ? usuarioSesion.nombre : "Panel de monitoreo";
-  const filas = lista.length
-    ? lista.map(t => `<tr>
-        <td>${esc(t.codigo)}<br><span style="color:#5d7c6c">${esc(t.fecha)}</span></td>
-        <td>Salón ${esc(t.salon || "—")}</td>
-        <td><strong>${esc(t.categoria)}</strong><br>${esc(t.descripcion)}</td>
-        <td>${esc(t.tecnico || "Sin asignar")}</td>
-        <td>${esc(t.estado)}</td>
-      </tr>`).join("")
-    : `<tr><td colspan="5">No hay solicitudes para este filtro.</td></tr>`;
+
+  const porTecnico = new Map();
+  const porMes = new Map();
+  lista.forEach(t => {
+    const tecnico = t.tecnico || "Sin asignar";
+    porTecnico.set(tecnico, (porTecnico.get(tecnico) || 0) + 1);
+    const partes = partesFecha(t.fecha);
+    const clave = partes ? `${partes.anio}-${String(partes.mes).padStart(2, "0")}` : "sin-fecha";
+    const actual = porMes.get(clave) || { etiqueta: nombreMes(partes), total: 0 };
+    actual.total += 1;
+    porMes.set(clave, actual);
+  });
+
+  const tecnicosOrden = [...porTecnico.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "es"));
+  const mesesOrden = [...porMes.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+
+  const paraGrafico = tecnicosOrden.filter(([nombre]) => nombre !== "Sin asignar");
+  const maximo = paraGrafico.reduce((mayor, [, total]) => Math.max(mayor, total), 0) || 1;
+  const grafico = paraGrafico.length
+    ? `<div class="barras-tec">${paraGrafico.map(([nombre, total]) => {
+        const ancho = Math.max(6, Math.round((total / maximo) * 100));
+        return `<div class="barra-tec"><span>${esc(nombre)}</span><i><b style="width:${ancho}%"></b></i><strong>${total}</strong></div>`;
+      }).join("")}</div>`
+    : `<p>Ningún técnico tiene casos en este filtro.</p>`;
+
+  const tablaTecnicos = tecnicosOrden.length
+    ? tecnicosOrden.map(([nombre, total]) => `<tr><td>${esc(nombre)}</td><td><strong>${total}</strong></td></tr>`).join("")
+    : `<tr><td colspan="2">No hay solicitudes para este filtro.</td></tr>`;
+  const tablaMeses = mesesOrden.length
+    ? mesesOrden.map(([, mes]) => `<tr><td>${esc(mes.etiqueta)}</td><td><strong>${mes.total}</strong></td></tr>`).join("")
+    : `<tr><td colspan="2">No hay solicitudes para este filtro.</td></tr>`;
 
   const agendaHtml = document.getElementById("pdf-agenda").checked
     ? `<h2>Cronograma de la sesión</h2>
@@ -787,17 +1376,24 @@ function pintarInforme() {
         <div>Generado por ${esc(autor)}</div>
       </div>
     </div>
-    <div class="pdf-sum">
-      <div><b>${lista.length}</b><span>En el informe</span></div>
-      <div><b>${contar("Pendiente")}</b><span>Pendientes</span></div>
-      <div><b>${contar("En Proceso")}</b><span>En proceso</span></div>
-      <div><b>${contar("Resuelto")}</b><span>Resueltos</span></div>
+    <h2>Quién atendió más casos</h2>
+    ${grafico}
+    <div class="pdf-dos">
+      <div>
+        <h2>Casos por técnico</h2>
+        <table>
+          <thead><tr><th>Técnico</th><th>Casos</th></tr></thead>
+          <tbody>${tablaTecnicos}</tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Casos por mes</h2>
+        <table>
+          <thead><tr><th>Mes</th><th>Casos</th></tr></thead>
+          <tbody>${tablaMeses}</tbody>
+        </table>
+      </div>
     </div>
-    <h2>Detalle de tickets</h2>
-    <table>
-      <thead><tr><th>Código</th><th>Ambiente</th><th>Problema</th><th>Técnico</th><th>Estado</th></tr></thead>
-      <tbody>${filas}</tbody>
-    </table>
     ${agendaHtml}
     <div class="pdf-foot">${firma}</div>`;
 }
@@ -812,11 +1408,12 @@ async function leerJson(url, opciones) {
 async function cargarDashboard() {
   const banner = document.getElementById("banner-error");
   try {
-    const [stats, tecnicos, tickets, agenda] = await Promise.all([
+    const [stats, tecnicos, tickets, agenda, instructores] = await Promise.all([
       leerJson(`${API}/api/dashboard/stats`),
       leerJson(`${API}/api/admin/tecnicos`).catch(() => []),
       leerJson(`${API}/api/dashboard/tickets`),
-      leerJson(`${API}/api/admin/agenda`).catch(() => [])
+      leerJson(`${API}/api/admin/agenda`).catch(() => []),
+      leerJson(`${API}/api/admin/instructores`).catch(() => ({ filas: [] }))
     ]);
     banner.classList.remove("on");
     document.getElementById("stat-total").textContent = stats.total ?? 0;
@@ -827,9 +1424,12 @@ async function cargarDashboard() {
     tecnicosCache = Array.isArray(tecnicos) ? tecnicos : [];
     ticketsCache = Array.isArray(tickets) ? tickets : [];
     agendaCache = Array.isArray(agenda) ? agenda : [];
+    instructoresCache = instructores && Array.isArray(instructores.filas) ? instructores : { nombre: "", actualizado: "", filas: [] };
     pintarTickets();
+    pintarPerfil();
     pintarTecnicos();
     pintarAgenda();
+    pintarInstructores();
     pintarInforme();
   } catch (error) {
     banner.classList.add("on");
@@ -837,16 +1437,285 @@ async function cargarDashboard() {
   }
 }
 
-async function guardarTicket(id) {
-  const estado = document.getElementById(`estado-${id}`).value;
-  const tecnico = document.getElementById(`tec-${id}`).value;
+const FORMULARIO_ATENCION = "https://forms.cloud.microsoft/pages/responsepage.aspx?id=gcPCyy4vk02R0VBskxas5_V3-UY3WFJPjmbNqZfSt3dURUlFVUtRWVExWkY5RFBVWVBaTVI1SzdHMy4u&route=shorturl";
+const SEDES_FORMULARIO = {
+  Principal: "ID22a Centro de Servicios Financieros Cra. 13 # 65-10",
+  Salitre: "ID362 Sub Sede Centro de Servicios Financieros\u00a0Cra. 57c #64-29"
+};
+const TSS_FORMULARIO = [
+  "Jordan Andrey Tello Triana",
+  "Julio Armando Suarez Parra",
+  "Guillermo Antonio Morales Pizza",
+  "Daniel Antonio Archila Barrera",
+  "Nestor Alfonso Puerto Jimenez",
+  "Gerson Eliad Ariza Mendez",
+  "Eduardo Correal Moreno",
+  "Joan Estiben Berrio Reyes",
+  "Ricardo Peña Giraldo"
+];
+let ofertaFormulario = null;
+
+function sinTilde(texto) {
+  return String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function tssDelFormulario(nombre) {
+  const buscado = sinTilde(nombre).trim();
+  if (!buscado || buscado === "sin asignar") return "";
+  const exacto = TSS_FORMULARIO.find(nombreLista => sinTilde(nombreLista) === buscado);
+  if (exacto) return exacto;
+  const partes = buscado.split(/\s+/).filter(parte => parte.length > 2);
+  return TSS_FORMULARIO.find(nombreLista => partes.every(parte => sinTilde(nombreLista).includes(parte))) || "";
+}
+
+function sedeDelTurno(tecnico) {
+  const hoy = diaHoy();
+  const turno = agendaCache.find(ev =>
+    (ev.tecnico || "").trim().toLowerCase() === String(tecnico || "").trim().toLowerCase() && ev.dia === hoy
+  );
+  return sedeElegida(turno && turno.sede);
+}
+
+function claveAmbiente(valor) {
+  const texto = sinTilde(valor);
+  const numeros = texto.match(/\d+/g);
+  if (numeros) return String(Number(numeros[numeros.length - 1]));
+  return texto.replace(/\s+/g, " ").trim();
+}
+
+function fechaHoyISO() {
+  const hoy = new Date();
+  return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+}
+
+function rangoHora(texto) {
+  const partes = String(texto || "").match(/\d{1,2}(?::\d{2})?/g);
+  if (!partes || partes.length < 2) return null;
+  const minutos = parte => {
+    const [hora, minuto] = parte.split(":");
+    return Number(hora) * 60 + Number(minuto || 0);
+  };
+  return [minutos(partes[0]), minutos(partes[1])];
+}
+
+function horaCubre(texto, minutos) {
+  const rango = rangoHora(texto);
+  if (!rango) return false;
+  const [inicio, fin] = rango;
+  if (fin > inicio) return minutos >= inicio && minutos < fin;
+  return minutos >= inicio || minutos < fin;
+}
+
+function clasesDelAmbiente(salon, fecha) {
+  const clave = claveAmbiente(salon);
+  if (!clave) return [];
+  return (instructoresCache.filas || []).filter(fila =>
+    fila.fechas && fila.fechas.includes(fecha) && claveAmbiente(fila.ambiente) === clave
+  );
+}
+
+function fechaDelPedido(valor) {
+  const match = String(valor || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+  if (!match) return null;
+  return {
+    fecha: `${match[1]}-${match[2]}-${match[3]}`,
+    minutos: match[4] != null ? Number(match[4]) * 60 + Number(match[5]) : null
+  };
+}
+
+function clasesElegidas(salon, momento) {
+  const cuando = momento && momento.fecha
+    ? momento
+    : { fecha: fechaHoyISO(), minutos: new Date().getHours() * 60 + new Date().getMinutes() };
+  const clases = clasesDelAmbiente(salon, cuando.fecha);
+  if (cuando.minutos == null) return clases;
+  const enCurso = clases.filter(fila => horaCubre(fila.hora, cuando.minutos));
+  return enCurso.length ? enCurso : clases;
+}
+
+function instructorDelAmbiente(salon) {
+  return [...new Set(clasesElegidas(salon).map(fila => fila.instructor).filter(Boolean))].join(" / ");
+}
+
+function fechaCorta(iso) {
+  const match = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return iso || "";
+  const fecha = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return fecha.toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
+}
+
+function pintarInstructores() {
+  const tbody = document.getElementById("tabla-instructores");
+  const cabeza = document.getElementById("instructores-head");
+  const nota = document.getElementById("instructores-archivo");
+  const hoyNota = document.getElementById("instructores-hoy");
+  if (!tbody || !cabeza || !nota) return;
+  const filas = instructoresCache.filas || [];
+  const rango = instructoresCache.desde
+    ? ` · ${instructoresCache.desde} a ${instructoresCache.hasta}`
+    : "";
+  nota.textContent = instructoresCache.nombre
+    ? `${instructoresCache.nombre}${rango} · cargado ${instructoresCache.actualizado || ""}`
+    : "Todavía no hay un Excel cargado.";
+  if (!filas.length) {
+    cabeza.innerHTML = "";
+    if (hoyNota) hoyNota.textContent = "";
+    tbody.innerHTML = `<tr><td colspan="4" class="empty">La programación aparece aquí cuando subas el Excel.</td></tr>`;
+    return;
+  }
+  if (instructoresCache.formato !== "programacion") {
+    cabeza.innerHTML = `<tr><th>Ambiente</th>${DIAS_SEMANA.map(dia => `<th>${dia}</th>`).join("")}</tr>`;
+    if (hoyNota) hoyNota.textContent = "";
+    tbody.innerHTML = filas.map(fila => {
+      const dias = DIAS_SEMANA.map(dia => fila.dias && fila.dias[dia] ? `<td>${esc(fila.dias[dia])}</td>` : `<td class="libre">—</td>`).join("");
+      return `<tr><td><strong>${esc(fila.ambiente)}</strong></td>${dias}</tr>`;
+    }).join("");
+    return;
+  }
+  const buscar = sinTilde((document.getElementById("buscar-instructores") || {}).value);
+  const hoy = fechaHoyISO();
+  let visibles = filas.filter(fila => (fila.fechas || []).includes(hoy));
+  if (buscar) {
+    visibles = filas.filter(fila => sinTilde(`${fila.ambiente} ${fila.instructor}`).includes(buscar));
+  }
+  visibles.sort((a, b) => {
+    const ambiente = sinTilde(a.ambiente).localeCompare(sinTilde(b.ambiente), "es");
+    if (ambiente) return ambiente;
+    const hora = (rangoHora(a.hora) || [9999])[0] - (rangoHora(b.hora) || [9999])[0];
+    if (hora) return hora;
+    return sinTilde(a.instructor).localeCompare(sinTilde(b.instructor), "es");
+  });
+  if (hoyNota) {
+    hoyNota.textContent = buscar
+      ? `${visibles.length} horarios de ese ambiente o instructor`
+      : `Hoy ${fechaCorta(hoy)} · ${visibles.length} clases`;
+  }
+  cabeza.innerHTML = buscar
+    ? `<tr><th>Fecha</th><th>Ambiente</th><th>Instructor</th><th>Hora</th></tr>`
+    : `<tr><th>Ambiente</th><th>Instructor</th><th>Hora</th></tr>`;
+  if (!visibles.length) {
+    tbody.innerHTML = `<tr><td colspan="4" class="empty">${buscar ? "No hay coincidencias en la programación." : "Hoy no hay clases en el Excel."}</td></tr>`;
+    return;
+  }
+  const limite = [];
+  visibles.some(fila => {
+    if (!buscar) {
+      limite.push(`<tr><td><strong>${esc(fila.ambiente)}</strong></td><td>${esc(fila.instructor)}</td><td>${esc(fila.hora || "—")}</td></tr>`);
+    } else {
+      (fila.fechas || []).forEach(dia => {
+        if (limite.length < 300) {
+          limite.push(`<tr><td>${esc(fechaCorta(dia))}</td><td><strong>${esc(fila.ambiente)}</strong></td><td>${esc(fila.instructor)}</td><td>${esc(fila.hora || "—")}</td></tr>`);
+        }
+      });
+    }
+    return limite.length >= 300;
+  });
+  tbody.innerHTML = limite.join("");
+  if (visibles.length > limite.length) {
+    tbody.insertAdjacentHTML("beforeend", `<tr><td colspan="4" class="empty">Hay más horarios. Afina la búsqueda.</td></tr>`);
+  }
+}
+
+async function subirInstructores(archivo) {
+  if (!archivo) return;
+  if (!esAdmin()) {
+    abrirLogin("El horario de instructores es solo del super admin.");
+    return;
+  }
+  const datos = new FormData();
+  datos.append("archivo", archivo);
   try {
-    await leerJson(`${API}/api/dashboard/actualizar/${id}`, {
+    const respuesta = await fetch(`${API}/api/admin/instructores`, { method: "POST", body: datos });
+    const cuerpo = await respuesta.json().catch(() => ({}));
+    if (!respuesta.ok) throw new Error(cuerpo.error || "No se pudo guardar el Excel.");
+    instructoresCache = cuerpo;
+    pintarInstructores();
+    toast("Horario de instructores actualizado.");
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+
+function datosFormulario(caso, tecnico) {
+  const sedeClave = sedeDelTurno(tecnico);
+  const pedido = fechaDelPedido(caso && caso.fecha);
+  const fecha = pedido ? pedido.fecha : fechaHoyISO();
+  const ambiente = String(caso.salon || "").trim() || "Sin especificar";
+  const elegidas = clasesElegidas(caso.salon, pedido);
+  const instructor = [...new Set(elegidas.map(fila => fila.instructor).filter(Boolean))].join(" / ");
+  const horas = [...new Set(elegidas.map(fila => fila.hora).filter(Boolean))].join(" / ");
+  const falla = [caso.codigo, caso.categoria, caso.descripcion].filter(Boolean).join(". ");
+  return {
+    sede: SEDES_FORMULARIO[sedeClave] || SEDES_FORMULARIO.Principal,
+    sedeCorta: sedeClave,
+    instructor,
+    horaInstructor: horas,
+    falla,
+    ambiente,
+    fecha,
+    tss: tssDelFormulario(tecnico)
+  };
+}
+
+function urlFormulario(datos) {
+  const partes = [
+    ["r7fce702efddb4b4091f02b5ab5299edf", datos.sede],
+    ["rd0f483ed1ac7410ca6151270f12bd9f7", datos.falla],
+    ["r9939ef58df9f4bd8bcbb5170026d8028", datos.ambiente],
+    ["refeea04236284f098c11c2e33e68c10b", datos.fecha]
+  ];
+  if (datos.instructor) partes.push(["ra2f7c663bccb4b42bc85dd049fa0ce46", datos.instructor]);
+  if (datos.tss) partes.push(["ra4a1067fe4e34411bdde7a3fc7b7cecd", datos.tss]);
+  return `${FORMULARIO_ATENCION}&${partes.map(([id, valor]) => `${id}=${encodeURIComponent(valor)}`).join("&")}`;
+}
+
+function abrirOfertaFormulario(caso, tecnico) {
+  const datos = datosFormulario(caso, tecnico);
+  ofertaFormulario = datos;
+  const filas = [
+    ["Sede", datos.sedeCorta],
+    ["Instructor", datos.instructor ? `${datos.instructor}${datos.horaInstructor ? ` · ${datos.horaInstructor}` : ""}` : "No está en la programación de esa fecha"],
+    ["Ambiente", datos.ambiente],
+    ["Falla", datos.falla],
+    ["Fecha", datos.fecha],
+    ["TSS", datos.tss || "Lo eliges en el formulario"]
+  ];
+  document.getElementById("formulario-datos").innerHTML = filas.map(([etiqueta, valor]) =>
+    `<li><span>${esc(etiqueta)}</span><b>${esc(valor)}</b></li>`
+  ).join("");
+  document.getElementById("modal-formulario").classList.add("on");
+}
+
+function cerrarOfertaFormulario() {
+  document.getElementById("modal-formulario").classList.remove("on");
+  ofertaFormulario = null;
+  cargarDashboard();
+}
+
+async function guardarTicket(id, prefijo = "") {
+  const estado = document.getElementById(`${prefijo}estado-${id}`).value;
+  const campoTecnico = document.getElementById(`${prefijo}tec-${id}`);
+  const tecnico = campoTecnico
+    ? campoTecnico.value
+    : (estado === "Pendiente" ? "Sin asignar" : (usuarioSesion ? usuarioSesion.nombre : "Sin asignar"));
+  const visto = ticketsCache.find(t => String(t.id) === String(id));
+  const ofrecer = estado === "Resuelto" && (!visto || visto.estado !== "Resuelto");
+  try {
+    const data = await leerJson(`${API}/api/dashboard/actualizar/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ estado, tecnico })
+      body: JSON.stringify({
+        estado,
+        tecnico,
+        estado_visto: visto ? visto.estado : ""
+      })
     });
-    toast("Ticket actualizado.");
+    if (ofrecer && visto) {
+      toast("Caso resuelto.");
+      abrirOfertaFormulario(visto, tecnico);
+      return;
+    }
+    toast(data.tomado ? data.mensaje : "Ticket actualizado.");
     cargarDashboard();
   } catch (error) {
     toast(error.message, true);
@@ -877,38 +1746,30 @@ async function registrarTecnico() {
   }
 }
 
-async function guardarTurno() {
-  const tecnico_id = document.getElementById("agenda-tecnico-id").value;
-  const sede = document.getElementById("agenda-sede").value;
-  const dia = document.getElementById("agenda-dia").value;
-  const hora_inicio = document.getElementById("agenda-inicio").value;
-  const hora_fin = document.getElementById("agenda-fin").value;
-  const descripcion = document.getElementById("agenda-desc").value.trim();
-  if (!tecnico_id || !hora_inicio || !hora_fin) {
-    toast("Elige técnico, hora de inicio y hora de fin.", true);
-    return;
-  }
-  try {
-    await leerJson(`${API}/api/admin/agenda`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        tecnico_id, sede, dia, hora_inicio, hora_fin, descripcion,
-        creado_por: usuarioSesion ? usuarioSesion.nombre : "Super Admin"
-      })
-    });
-    document.getElementById("agenda-inicio").value = "";
-    document.getElementById("agenda-fin").value = "";
-    document.getElementById("agenda-desc").value = "";
-    toast("Turno agregado al cronograma.");
-    cargarDashboard();
-  } catch (error) {
-    toast(error.message, true);
-  }
+function aplicarTema(tema) {
+  const claro = tema === "claro";
+  document.documentElement.dataset.tema = claro ? "claro" : "oscuro";
+  document.getElementById("btn-tema").textContent = claro ? "Modo oscuro" : "Modo claro";
+  localStorage.setItem("tic_tema", claro ? "claro" : "oscuro");
 }
 
+document.getElementById("btn-tema").addEventListener("click", () => {
+  aplicarTema(document.documentElement.dataset.tema === "claro" ? "oscuro" : "claro");
+});
+aplicarTema(localStorage.getItem("tic_tema") || "oscuro");
+
+document.getElementById("btn-formulario-no").addEventListener("click", cerrarOfertaFormulario);
+document.getElementById("btn-formulario-si").addEventListener("click", () => {
+  if (ofertaFormulario) window.open(urlFormulario(ofertaFormulario), "_blank", "noopener");
+  cerrarOfertaFormulario();
+});
+document.getElementById("modal-formulario").addEventListener("click", evento => {
+  if (evento.target.id === "modal-formulario") cerrarOfertaFormulario();
+});
 document.querySelectorAll(".nav-btn").forEach(btn => {
-  btn.addEventListener("click", () => cambiarVista(btn.dataset.tab));
+  btn.addEventListener("click", () => {
+    if (btn.dataset.tab) cambiarVista(btn.dataset.tab);
+  });
 });
 document.getElementById("btn-refrescar").addEventListener("click", cargarDashboard);
 document.getElementById("buscar").addEventListener("input", pintarTickets);
@@ -916,13 +1777,76 @@ document.getElementById("chips").addEventListener("click", evento => {
   const chip = evento.target.closest(".chip");
   if (!chip) return;
   filtroEstado = chip.dataset.estado;
-  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === chip));
+  document.querySelectorAll("#chips .chip").forEach(c => c.classList.toggle("on", c === chip));
   pintarTickets();
 });
-document.getElementById("tabla-tickets").addEventListener("click", evento => {
-  const id = evento.target.dataset.guardar;
-  if (id) guardarTicket(id);
+document.getElementById("chips-perfil").addEventListener("click", evento => {
+  const chip = evento.target.closest(".chip");
+  if (!chip) return;
+  filtroPerfil = chip.dataset.estado;
+  document.querySelectorAll("#chips-perfil .chip").forEach(c => c.classList.toggle("on", c === chip));
+  pintarPerfil();
 });
+async function eliminarCasos(ids) {
+  if (!esAdmin()) {
+    abrirLogin("Solo el super admin puede eliminar casos.");
+    return;
+  }
+  const lista = [...new Set(ids.map(id => Number(id)).filter(id => id > 0))];
+  if (!lista.length) {
+    toast("Selecciona al menos un caso.", true);
+    return;
+  }
+  const aviso = lista.length === 1
+    ? "¿Eliminar este caso de la base?"
+    : `¿Eliminar ${lista.length} casos de la base?`;
+  if (!window.confirm(aviso)) return;
+  try {
+    const data = await leerJson(`${API}/api/dashboard/tickets`, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids: lista })
+    });
+    lista.forEach(id => casosMarcados.delete(String(id)));
+    toast(data.borrados === 1 ? "Caso eliminado." : `${data.borrados} casos eliminados.`);
+    cargarDashboard();
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+
+function alGuardarFila(evento) {
+  const eliminar = evento.target.dataset.eliminar;
+  if (eliminar) {
+    eliminarCasos([eliminar]);
+    return;
+  }
+  const id = evento.target.dataset.guardar;
+  if (id) guardarTicket(id, evento.target.dataset.prefijo || "");
+}
+
+function alMarcarCaso(evento) {
+  const caja = evento.target;
+  if (caja.id === "marcar-todo") {
+    ticketsVisibles().forEach(t => {
+      if (caja.checked) casosMarcados.add(String(t.id));
+      else casosMarcados.delete(String(t.id));
+    });
+    pintarTickets();
+    return;
+  }
+  if (!caja.dataset.marcar) return;
+  if (caja.checked) casosMarcados.add(caja.dataset.marcar);
+  else casosMarcados.delete(caja.dataset.marcar);
+  const todo = document.getElementById("marcar-todo");
+  if (todo) todo.checked = ticketsVisibles().every(t => casosMarcados.has(String(t.id)));
+}
+document.getElementById("tabla-tickets").addEventListener("click", alGuardarFila);
+document.getElementById("vista-tickets").addEventListener("change", alMarcarCaso);
+document.getElementById("btn-eliminar-casos").addEventListener("click", () => {
+  eliminarCasos([...casosMarcados].filter(id => ticketsVisibles().some(t => String(t.id) === id)));
+});
+document.getElementById("tabla-perfil").addEventListener("click", alGuardarFila);
 document.getElementById("btn-sesion").addEventListener("click", () => {
   if (!usuarioSesion) abrirLogin();
   else {
@@ -941,7 +1865,7 @@ document.getElementById("modal-login").addEventListener("click", evento => {
 document.getElementById("form-login").addEventListener("submit", async evento => {
   evento.preventDefault();
   const correo = document.getElementById("login-correo").value.trim();
-  const password = document.getElementById("login-pass").value;
+  const password = document.getElementById("login-pass").value.trim();
   if (!correo || !password) {
     toast("Escribe correo y contraseña.", true);
     return;
@@ -958,19 +1882,69 @@ document.getElementById("form-login").addEventListener("submit", async evento =>
     cerrarLogin();
     document.getElementById("login-pass").value = "";
     pintarInforme();
+    if (data.rol === "tecnico") cambiarVista("perfil");
     toast(`Hola, ${data.nombre}.`);
   } catch (error) {
     toast(error.message, true);
   }
 });
+document.getElementById("tabla-tecnicos").addEventListener("click", evento => {
+  const id = evento.target.dataset.editar;
+  if (id) abrirEditarPerfil(id);
+});
+document.getElementById("btn-cerrar-perfil").addEventListener("click", cerrarEditarPerfil);
+document.getElementById("modal-perfil").addEventListener("click", evento => {
+  if (evento.target.id === "modal-perfil") cerrarEditarPerfil();
+});
+document.getElementById("form-perfil").addEventListener("submit", guardarPerfil);
 document.getElementById("btn-tecnico").addEventListener("click", registrarTecnico);
-document.getElementById("btn-turno").addEventListener("click", guardarTurno);
+const cajaInstructores = document.getElementById("caja-instructores");
+const archivoInstructores = document.getElementById("archivo-instructores");
+archivoInstructores.addEventListener("change", () => {
+  subirInstructores(archivoInstructores.files[0]);
+  archivoInstructores.value = "";
+});
+document.getElementById("buscar-instructores").addEventListener("input", pintarInstructores);
+["dragover", "dragenter"].forEach(evento => {
+  cajaInstructores.addEventListener(evento, e => {
+    e.preventDefault();
+    cajaInstructores.classList.add("sobre");
+  });
+});
+["dragleave", "drop"].forEach(evento => {
+  cajaInstructores.addEventListener(evento, e => {
+    e.preventDefault();
+    cajaInstructores.classList.remove("sobre");
+    if (evento === "drop") subirInstructores(e.dataTransfer.files[0]);
+  });
+});
+document.getElementById("tabla-agenda").addEventListener("change", evento => {
+  const celda = evento.target.closest(".turno-dia");
+  if (celda) guardarCelda(celda);
+});
 ["pdf-estado", "pdf-agenda", "pdf-firma"].forEach(id => {
   document.getElementById(id).addEventListener("change", pintarInforme);
 });
 document.getElementById("btn-pdf").addEventListener("click", () => {
+  if (!esAdmin()) {
+    abrirLogin("El informe PDF es solo del super admin. Entra con esa cuenta para continuar.");
+    return;
+  }
   pintarInforme();
   window.print();
+});
+document.getElementById("btn-excel").addEventListener("click", async () => {
+  const boton = document.getElementById("btn-excel");
+  const estado = document.getElementById("pdf-estado").value;
+  boton.disabled = true;
+  try {
+    const data = await leerJson(`${API}/api/dashboard/guardar-excel?estado=${encodeURIComponent(estado)}`);
+    toast(data.casos ? `Excel abierto, con ${data.casos} casos.` : "Excel abierto. No había casos con ese filtro.");
+  } catch (error) {
+    toast(error.message || "No se pudo guardar el Excel.", true);
+  } finally {
+    boton.disabled = false;
+  }
 });
 
 function tick() {
@@ -979,7 +1953,9 @@ function tick() {
   });
 }
 tick();
+pintarJornada();
 setInterval(tick, 15000);
+setInterval(pintarJornada, 30000);
 
 try {
   usuarioSesion = JSON.parse(sessionStorage.getItem("tic_admin_sesion") || "null");
@@ -987,7 +1963,25 @@ try {
   usuarioSesion = null;
 }
 pintarSesion();
+if (esTecnico()) cambiarVista("perfil");
 cargarDashboard();
+mostrarDireccionServidor();
+
+async function mostrarDireccionServidor() {
+  const caja = document.getElementById("login-direccion");
+  if (!caja) return;
+  try {
+    const data = await fetch(`${API}/api/servidor`).then(respuesta => respuesta.json());
+    const partes = [];
+    if (data.direccion) partes.push(`Otras redes: ${data.direccion}:5000`);
+    (data.locales || []).forEach(ip => partes.push(`Misma red: ${ip}:5000`));
+    caja.textContent = partes.length
+      ? `En el otro computador escribe una de estas. ${partes.join(". ")}.`
+      : "Este computador todavía no tiene una dirección que el otro equipo pueda usar.";
+  } catch (error) {
+    caja.textContent = "El servidor de este computador no respondió en el puerto 5000.";
+  }
+}
 </script>
 </body>
 </html>

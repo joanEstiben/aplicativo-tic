@@ -4,14 +4,27 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Soporte TIC</title>
+<link rel="icon" href="logo.png"/>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
 
+  :root{
+    --bg:#071018;
+    --line:rgba(170,214,190,.16);
+    --text:#edf6f1;
+    --muted:#8ea89a;
+    --green:#3dcf73;
+    --card:rgba(14,28,40,.78);
+  }
   *{margin:0;padding:0;box-sizing:border-box;}
 
   body{
-    font-family:'Inter',sans-serif;
-    background: linear-gradient(135deg,#0f172a 0%,#1e1b4b 50%,#0f172a 100%);
+    font-family:'Outfit',Segoe UI,sans-serif;
+    background:
+      radial-gradient(520px 320px at -10% -20%, rgba(20,120,70,.32), transparent 60%),
+      radial-gradient(420px 280px at 110% 0%, rgba(20,90,140,.2), transparent 55%),
+      var(--bg);
+    color:var(--text);
     height:100vh;
     display:flex;
     flex-direction:column;
@@ -23,45 +36,57 @@
   .bg-orb{
     position:fixed;border-radius:50%;filter:blur(80px);opacity:0.15;pointer-events:none;
   }
-  .orb1{width:400px;height:400px;background:#6366f1;top:-100px;left:-100px;}
-  .orb2{width:300px;height:300px;background:#0ea5e9;bottom:-80px;right:-80px;}
-  .orb3{width:200px;height:200px;background:#a855f7;top:40%;left:60%;}
+  .orb1{width:400px;height:400px;background:#1f9a4d;top:-120px;left:-120px;}
+  .orb2{width:300px;height:300px;background:#146b3a;bottom:-90px;right:-90px;}
+  .orb3{width:200px;height:200px;background:#0e4d6e;top:42%;left:62%;}
 
   /* Header */
   header{
-    width:100%;padding:10px 14px 8px;
-    display:flex;align-items:center;justify-content:space-between;
-    background:rgba(255,255,255,0.04);
+    width:100%;padding:10px 14px 12px;
+    display:flex;flex-direction:column;align-items:stretch;gap:10px;
+    background:rgba(9,21,31,.92);
     backdrop-filter:blur(20px);
-    border-bottom:1px solid rgba(255,255,255,0.08);
+    border-bottom:1px solid var(--line);
     position:relative;z-index:10;
   }
-  .header-left{display:flex;align-items:center;gap:10px;}
+  .header-left{display:flex;flex-direction:column;align-items:stretch;gap:8px;}
   
   /* Contenedor del Logo de la empresa */
   .header-logo-container{
-    width:70px;height:70px;border-radius:14px;
-    background:rgba(255,255,255,0.06);
-    border:1px solid rgba(255,255,255,0.12);
+    width:100%;height:84px;border-radius:16px;
+    background:#fff;
+    border:1px solid var(--line);
     display:flex;align-items:center;justify-content:center;
     overflow:hidden;
-    box-shadow:0 4px 15px rgba(99,102,241,0.3);
+    padding:8px 14px;
   }
   .app-logo{
     width:100%;height:100%;
     object-fit:contain;
   }
 
-  .header-title{color:white;font-size:13px;font-weight:700;letter-spacing:-0.3px;}
-  .header-sub{color:#94a3b8;font-size:9px;font-weight:400;margin-top:1px;}
+  .header-title{color:var(--text);font-size:14px;font-weight:700;letter-spacing:-0.3px;}
+  .header-sub{color:var(--muted);font-size:10px;font-weight:500;margin-top:1px;}
   .header-badge{
-    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
-    border-radius:20px;padding:4px 10px;
-    color:#e2e8f0;font-size:10px;font-weight:500;
-    display:flex;align-items:center;gap:5px;
+    width:100%;
+    background:rgba(239,68,68,.16);
+    border:1px solid rgba(239,68,68,.55);
+    border-radius:14px;
+    padding:12px 16px;
+    color:#ffd8db;
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:.2px;
+    display:flex;align-items:center;justify-content:center;gap:10px;
   }
-  .badge-dot{width:7px;height:7px;border-radius:50%;background:#10b981;
-    box-shadow:0 0 8px #10b981;animation:pulse 2s infinite;}
+  .header-badge.en-linea{
+    background:rgba(61,207,115,.16);
+    border-color:rgba(61,207,115,.5);
+    color:#e9fff2;
+  }
+  .badge-dot{width:12px;height:12px;border-radius:50%;background:#ef4444;
+    box-shadow:0 0 10px #ef4444;animation:pulse 2s infinite;flex:0 0 auto;}
+  .header-badge.en-linea .badge-dot{background:var(--green);box-shadow:0 0 10px var(--green);}
   @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
 
   /* Main */
@@ -70,26 +95,24 @@
     padding:8px 14px 10px;
     display:flex;flex-direction:column;gap:6px;
     position:relative;z-index:10;
+    overflow-y:auto;min-height:0;
   }
 
   .section-label{
-    color:#94a3b8;font-size:9px;font-weight:600;
-    letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--muted);font-size:10px;font-weight:700;
+    letter-spacing:1.4px;text-transform:uppercase;
     display:flex;align-items:center;gap:8px;
   }
   .section-label::after{
     content:'';flex:1;height:1px;
-    background:linear-gradient(90deg,rgba(148,163,184,0.3),transparent);
+    background:linear-gradient(90deg,var(--line),transparent);
   }
 
   .section-title{
-    color:white;font-size:15px;font-weight:800;
-    letter-spacing:-0.5px;margin-top:2px;
+    color:var(--text);font-size:20px;font-weight:750;
+    letter-spacing:-.4px;margin-top:2px;
   }
-  .section-title span{
-    background:linear-gradient(90deg,#818cf8,#c084fc);
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  }
+  .section-title span{color:var(--green);}
 
   /* Grid tarjetas */
   .grid{
@@ -97,9 +120,9 @@
   }
 
   .card{
-    background:rgba(255,255,255,0.06);
-    border:1.5px solid rgba(255,255,255,0.1);
-    border-radius:14px;padding:10px 10px 8px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;padding:12px 10px 10px;
     cursor:pointer;
     display:flex;flex-direction:column;align-items:center;gap:6px;
     transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
@@ -112,37 +135,25 @@
     opacity:0;transition:opacity 0.25s;
   }
   .card:hover{
-    transform:translateY(-4px) scale(1.02);
-    border-color:rgba(255,255,255,0.25);
-    background:rgba(255,255,255,0.1);
+    transform:translateY(-3px);
+    border-color:rgba(61,207,115,.45);
+    background:rgba(20,48,36,.9);
   }
   .card:hover::before{opacity:1;}
 
   .card.selected{
-    transform:translateY(-4px) scale(1.03);
-    border-width:2px;
+    transform:translateY(-3px);
+    background:rgba(61,207,115,.12);
+    border-color:rgba(61,207,115,.7);
+    box-shadow:0 10px 28px rgba(31,154,77,.22);
   }
   .card.selected::after{
     content:'✓';
     position:absolute;top:10px;right:12px;
     width:22px;height:22px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
-    font-size:11px;font-weight:700;color:white;
+    font-size:11px;font-weight:800;color:#06210f;background:#3dcf73;
   }
-
-  /* Colores por tarjeta */
-  .card[data-key="pc"].selected        {background:rgba(99,102,241,0.2);border-color:#6366f1;box-shadow:0 8px 30px rgba(99,102,241,0.3);}
-  .card[data-key="pc"].selected::after {background:#6366f1;}
-  .card[data-key="wifi"].selected      {background:rgba(14,165,233,0.2);border-color:#0ea5e9;box-shadow:0 8px 30px rgba(14,165,233,0.3);}
-  .card[data-key="wifi"].selected::after{background:#0ea5e9;}
-  .card[data-key="tv"].selected        {background:rgba(168,85,247,0.2);border-color:#a855f7;box-shadow:0 8px 30px rgba(168,85,247,0.3);}
-  .card[data-key="tv"].selected::after {background:#a855f7;}
-  .card[data-key="rayo"].selected      {background:rgba(245,158,11,0.2);border-color:#f59e0b;box-shadow:0 8px 30px rgba(245,158,11,0.3);}
-  .card[data-key="rayo"].selected::after{background:#f59e0b;}
-  .card[data-key="teclado"].selected   {background:rgba(239,68,68,0.2);border-color:#ef4444;box-shadow:0 8px 30px rgba(239,68,68,0.3);}
-  .card[data-key="teclado"].selected::after{background:#ef4444;}
-  .card[data-key="enchufe"].selected   {background:rgba(16,185,129,0.2);border-color:#10b981;box-shadow:0 8px 30px rgba(16,185,129,0.3);}
-  .card[data-key="enchufe"].selected::after{background:#10b981;}
 
   /* Ícono circular */
   .icon-wrap{
@@ -151,7 +162,7 @@
   }
   .icon-wrap svg{width:18px;height:18px;}
 
-  .card[data-key="pc"]      .icon-wrap{background:linear-gradient(135deg,#6366f1,#818cf8);box-shadow:0 6px 20px rgba(99,102,241,0.5);}
+  .card[data-key="pc"]      .icon-wrap{background:linear-gradient(135deg,#1f9a4d,#3dcf73);box-shadow:0 6px 20px rgba(31,154,77,.4);}
   .card[data-key="wifi"]    .icon-wrap{background:linear-gradient(135deg,#0ea5e9,#38bdf8);box-shadow:0 6px 20px rgba(14,165,233,0.5);}
   .card[data-key="tv"]      .icon-wrap{background:linear-gradient(135deg,#a855f7,#c084fc);box-shadow:0 6px 20px rgba(168,85,247,0.5);}
   .card[data-key="rayo"]    .icon-wrap{background:linear-gradient(135deg,#f59e0b,#fbbf24);box-shadow:0 6px 20px rgba(245,158,11,0.5);}
@@ -159,20 +170,20 @@
   .card[data-key="enchufe"] .icon-wrap{background:linear-gradient(135deg,#10b981,#34d399);box-shadow:0 6px 20px rgba(16,185,129,0.5);}
 
   .card-label{
-    color:#e2e8f0;font-size:10px;font-weight:600;
-    text-align:center;line-height:1.3;
+    color:#d7e7df;font-size:12px;font-weight:650;
+    text-align:center;line-height:1.25;
   }
 
   /* Botón otra opción */
   .btn-otra{
-    width:100%;padding:9px;border:1.5px dashed rgba(255,255,255,0.2);
+    width:100%;padding:10px;border:1px dashed rgba(170,214,190,.28);
     border-radius:12px;background:transparent;
-    color:#94a3b8;font-size:12px;font-weight:600;
+    color:#c5d7ce;font-size:13px;font-weight:650;
     cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
-    transition:all 0.2s;font-family:'Inter',sans-serif;
+    transition:all 0.2s;font-family:inherit;
   }
-  .btn-otra:hover{border-color:#6366f1;color:#818cf8;background:rgba(99,102,241,0.08);}
-  .btn-otra.activo{border-color:#6366f1;color:#818cf8;background:rgba(99,102,241,0.08);}
+  .btn-otra:hover{border-color:rgba(61,207,115,.7);color:#fff;background:rgba(61,207,115,.08);}
+  .btn-otra.activo{border-color:rgba(61,207,115,.7);color:#fff;background:rgba(61,207,115,.12);}
 
   /* Panel descripción */
   .panel-otra{
@@ -186,51 +197,44 @@
   }
   .panel-otra textarea{
     width:100%;height:80px;padding:10px 12px;
-    background:rgba(255,255,255,0.06);
-    border:1.5px solid rgba(255,255,255,0.15);
-    border-radius:12px;color:#f1f5f9;
-    font-size:12px;font-family:'Inter',sans-serif;
+    background:#0c1a26;
+    border:1px solid var(--line);
+    border-radius:12px;color:var(--text);
+    font-size:13px;font-family:inherit;
     resize:none;outline:none;transition:border-color 0.2s;
   }
-  .panel-otra textarea:focus{border-color:#6366f1;}
-  .panel-otra textarea::placeholder{color:#475569;}
+  .panel-otra textarea:focus{border-color:rgba(61,207,115,.7);}
+  .panel-otra textarea::placeholder{color:#6e887c;}
 
   /* Botón enviar */
   .btn-send{
-    width:100%;padding:11px;border:none;border-radius:12px;
-    background:linear-gradient(135deg,#6366f1 0%,#a855f7 100%);
-    color:white;font-size:13px;font-weight:700;
-    cursor:pointer;letter-spacing:0.2px;
+    width:100%;padding:12px;border:none;border-radius:12px;
+    background:linear-gradient(180deg,#49d67c,#1f9a4d);
+    color:#06210f;font-size:14px;font-weight:750;
+    cursor:pointer;letter-spacing:0;
     display:flex;align-items:center;justify-content:center;gap:8px;
-    transition:all 0.2s;
-    box-shadow:0 6px 20px rgba(99,102,241,0.4);
-    position:relative;overflow:hidden;
+    transition:filter .18s ease, transform .18s ease;
+    box-shadow:0 8px 18px rgba(31,154,77,.28);
+    font-family:inherit;
   }
-  .btn-send::before{
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(135deg,#818cf8,#c084fc);
-    opacity:0;transition:opacity 0.2s;
-  }
-  .btn-send:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(99,102,241,0.5);}
-  .btn-send:hover::before{opacity:1;}
+  .btn-send:hover{filter:brightness(1.05);transform:translateY(-1px);}
   .btn-send:active{transform:translateY(0);}
-  .btn-send span{position:relative;z-index:1;}
-  .btn-send svg{position:relative;z-index:1;width:20px;height:20px;}
-  .btn-send:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+  .btn-send svg{width:18px;height:18px;stroke:#06210f;}
+  .btn-send:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none;}
 
   /* Toast */
   .toast{
-    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
-    background:rgba(15,23,42,0.95);border:1px solid rgba(255,255,255,0.15);
-    backdrop-filter:blur(20px);border-radius:14px;
-    padding:14px 22px;color:white;font-size:13px;font-weight:500;
+    position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(80px);
+    background:#10281c;border:1px solid rgba(61,207,115,.35);
+    border-radius:14px;
+    padding:12px 14px;color:#e9fff2;font-size:13px;font-weight:650;
     display:flex;align-items:center;gap:10px;
-    transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
-    z-index:100;white-space:nowrap;
+    transition:transform .25s ease;
+    z-index:100;max-width:calc(100% - 28px);
   }
   .toast.show{transform:translateX(-50%) translateY(0);}
-  .toast.success{border-color:rgba(16,185,129,0.4);}
-  .toast.error{border-color:rgba(239,68,68,0.4);}
+  .toast.success{border-color:rgba(61,207,115,.45);}
+  .toast.error{background:#2a1518;border-color:rgba(240,138,144,.45);color:#ffd8db;}
   .toast-icon{font-size:18px;}
 </style>
 </head>
@@ -244,16 +248,13 @@
   <div class="header-left">
     <!-- Logo de la empresa en lugar del martillo -->
     <div class="header-logo-container">
-      <img id="app-logo" src="" alt="Logo" class="app-logo">
+      <img id="app-logo" src="logo.png" alt="AmbIenTIC CSF" class="app-logo">
     </div>
-    <div>
-      <div class="header-title">Soporte Técnico TIC</div>
-      <div class="header-sub" id="info-equipo">Cargando información...</div>
-    </div>
+    <div class="header-sub" id="info-equipo">Cargando información...</div>
   </div>
   <div class="header-badge">
     <span class="badge-dot"></span>
-    <span id="salon-badge">Salón —</span>
+    <span id="ambiente-badge">Ambiente —</span>
   </div>
 </header>
 
@@ -339,7 +340,7 @@
   </div>
 
   <button class="btn-send" id="btn-send" onclick="enviar()" disabled>
-    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
     </svg>
     <span>Enviar Solicitud al Equipo TIC</span>
@@ -395,18 +396,22 @@
       : categoriaSeleccionada;
     if (window.pywebview) {
       window.pywebview.api.enviar_ticket(payload)
-        .then(ok => mostrarToast(ok));
+        .then(estado => mostrarToast(estado));
     }
   }
 
-  function mostrarToast(exito) {
+  function mostrarToast(estado) {
+    const enviado = estado === true || estado === 'enviado';
+    const espera = estado === 'espera';
     const toast = document.getElementById('toast');
-    document.getElementById('toast-icon').textContent = exito ? '✅' : '❌';
-    document.getElementById('toast-msg').textContent = exito
+    document.getElementById('toast-icon').textContent = (enviado || espera) ? '✅' : '❌';
+    document.getElementById('toast-msg').textContent = enviado
       ? '¡Solicitud enviada! El equipo TIC te atenderá pronto.'
-      : 'No se pudo conectar con el servidor TIC.';
-    toast.className = 'toast show ' + (exito ? 'success' : 'error');
-    if (exito) {
+      : espera
+        ? 'No llegó al otro computador. Revisa la IP y que el puerto 5000 esté abierto. El caso queda en espera.'
+        : 'No se pudo guardar el caso.';
+    toast.className = 'toast show ' + ((enviado || espera) ? 'success' : 'error');
+    if (enviado || espera) {
       document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
       document.getElementById('panel-otra').classList.remove('visible');
       document.getElementById('btn-otra').classList.remove('activo');
@@ -417,8 +422,17 @@
     setTimeout(() => toast.className = 'toast', 3500);
   }
 
-  function setInfo(salon, hostname, ip, logoData) {
-    document.getElementById('salon-badge').textContent = 'Salón ' + salon;
+  function nombreAmbiente(valor) {
+    const limpio = String(valor || "").replace(/^(sal[oó]n|ambiente)\s+/i, "").trim();
+    return "Ambiente " + (limpio || "—");
+  }
+
+  function setConexion(enLinea) {
+    document.querySelector(".header-badge").classList.toggle("en-linea", !!enLinea);
+  }
+
+  function setInfo(ambiente, hostname, ip, logoData) {
+    document.getElementById('ambiente-badge').textContent = nombreAmbiente(ambiente);
     document.getElementById('info-equipo').textContent = hostname + '  •  ' + ip;
     if (logoData) document.getElementById('app-logo').src = logoData;
   }

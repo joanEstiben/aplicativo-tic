@@ -1,15 +1,22 @@
 @echo off
 echo === Compilando AplicativoTIC con PyInstaller ===
 cd cliente.tic
-pyinstaller --noconfirm --onedir --windowed --name AplicativoTIC main.py
+pyinstaller --noconfirm AplicativoTIC.spec
+if errorlevel 1 (
+  echo La compilacion fallo. El instalador no se genero.
+  cd ..
+  pause
+  exit /b 1
+)
 cd ..
 
-echo === Moviendo dist al directorio raiz ===
-if exist dist rmdir /s /q dist
-move cliente.tic\dist .
-
 echo === Generando instalador con Inno Setup ===
-"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss
+"C:\Users\JOAN ESTIVEN BERRIO\AppData\Local\Programs\Inno Setup 6\ISCC.exe" setup.iss
+if errorlevel 1 (
+  echo Inno Setup no pudo armar el instalador.
+  pause
+  exit /b 1
+)
 
-echo === Listo! El instalador esta en: Output\InstaladorTIC.exe ===
+echo === Listo. El instalador esta en: Output\InstaladorTIC.exe ===
 pause

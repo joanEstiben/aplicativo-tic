@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.cursor/
+cliente.tic/build/
+cliente.tic/dist/
+Output/
+cliente.tic/pendientes.json
+cliente.tic/servidor_salon.json
+cliente.tic/config.json
+cliente.tic/base_tic.json
+servidor.json

@@ -9,5 +9,8 @@ CREATE TABLE tickets (
     prioridad VARCHAR(20) DEFAULT 'Media',
     descripcion TEXT NOT NULL,
     estado VARCHAR(30) DEFAULT 'Pendiente',
-    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    tecnico_asignado VARCHAR(100),
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_aceptacion TIMESTAMP,
+    fecha_cierre TIMESTAMP
 );
